@@ -1,222 +1,117 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MIRAXIOM: cuando una verificación correcta no prueba nada</title>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<title>MIRAXIOM: el código pasó la prueba y estaba mal</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Instrument+Serif&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--noche:#090b1f;--duna:#1b1040;--cian:#5ee7ff;--rosa:#ff7ac6;--arena:#e8e6ff;--niebla:#a19cc9;color-scheme:dark}
+:root{--fondo:#090b1a;--panel:#12152b;--linea:#2a2e52;--tinta:#eeecff;--suave:#a5a3c8;--cian:#5ee7ff;--rosa:#ff7ac6}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{background:var(--noche);color:var(--arena);font:18px/1.65 'Instrument Sans',system-ui,sans-serif}
-main{max-width:820px;margin:auto;padding:0 22px 70px}
-h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.25}
-h1{font-size:clamp(2.1rem,10vw,5rem);text-align:center;padding-top:60px;background:linear-gradient(90deg,var(--cian),#b78cff,var(--rosa));-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{font-size:1.4rem;margin:80px 0 16px;scroll-margin-top:70px}h3{font-size:1rem;margin:26px 0 6px}
-p{margin-top:10px}a{color:var(--cian)}.apagado{color:var(--niebla)}
-nav{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;padding:12px;background:var(--noche)}
-nav a{text-decoration:none}
-pre{background:#05060f;padding:16px;border-radius:8px;overflow:auto;max-height:420px;font-size:.82rem;line-height:1.5;margin-top:12px}
-button,select{font:inherit;color:var(--arena);background:var(--duna);border:1px solid #ffffff33;border-radius:8px;padding:9px 14px;cursor:pointer}
-select{width:100%}button.activo{border-color:var(--cian);color:var(--cian)}
-.botones{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-label{display:block;padding:6px 0;cursor:pointer}input{accent-color:var(--rosa);width:18px;height:18px;margin-right:10px}
-.fila{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #ffffff1f}
-.cian{color:var(--cian)}.rosa{color:var(--rosa)}
-.aviso{margin-top:16px;padding:14px 18px;border:2px solid var(--rosa);border-radius:10px}.aviso.bien{border-color:var(--cian)}
-table{width:100%;border-collapse:collapse;margin-top:14px}th,td{padding:10px 6px;border-bottom:1px solid #ffffff22;text-align:left}
-.punto{display:inline-block;width:12px;height:12px;margin:1px;border-radius:50%;background:#4b4780}.punto.escapa{background:var(--rosa)}
-textarea{width:100%;min-height:110px;background:#05060f;color:var(--cian);border:1px solid var(--cian);border-radius:8px;padding:14px;font:15px/1.6 monospace}
-code{color:var(--cian)}
-#entrada{flex:1;min-width:0;width:auto;height:auto;font:16px monospace;padding:10px;margin:0;background:#05060f;color:var(--cian);border:1px solid var(--cian);border-radius:8px}
-#instruccion,#respuesta{white-space:pre-line}
+body{background:var(--fondo);color:var(--tinta);font:18px/1.7 'Instrument Sans',system-ui,sans-serif}
+.ancho{max-width:1040px;margin:auto;padding:0 28px}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:24px;padding-bottom:24px;font-size:.95rem}
+nav b{font:700 1rem Unbounded,sans-serif;letter-spacing:.12em}nav a{color:var(--suave);text-decoration:none;margin-left:22px}
+header{padding:90px 0 120px;border-bottom:1px solid var(--linea);background:radial-gradient(70% 55% at 50% 100%,#43207a88,transparent)}
+h1,h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;line-height:1.05}
+h1{font-size:clamp(3rem,9vw,6.6rem);max-width:12ch}h2{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:20px}
+header p{max-width:52ch;margin-top:32px;font-size:1.2rem;color:var(--suave)}
+section{padding-top:110px;scroll-margin-top:20px}p{max-width:65ch}.suave{color:var(--suave)}a{color:var(--cian)}
+button,select{font:inherit;color:var(--tinta);background:var(--panel);border:1px solid var(--linea);border-radius:99px;padding:11px 20px;cursor:pointer}
+button.on{border-color:var(--cian);color:var(--cian)}button:focus-visible{outline:2px solid var(--cian)}
+.grupo{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.tablero{background:var(--panel);border:1px solid var(--linea);border-radius:20px;padding:clamp(20px,4vw,44px);margin-top:28px}
+.cartas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.carta{border:1px solid var(--linea);border-radius:14px;padding:18px;text-align:center}
+.carta strong{display:block;font:400 2rem 'Instrument Serif',serif;margin-bottom:6px}
+.ok{border-color:var(--cian);color:var(--cian)}.colada{border-color:var(--rosa);background:#ff7ac61c;color:var(--rosa)}.frenada{opacity:.45}
+.veredicto{margin-top:28px;font-size:1.3rem}
+.tabla{overflow-x:auto;margin:36px 0}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:18px 14px;border-bottom:1px solid var(--linea)}th{color:var(--suave);font-weight:400}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px;margin:28px 0 48px}
+.espejo{background:var(--panel);border:1px solid var(--linea);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.espejo b{font:400 1.7rem 'Instrument Serif',serif}.espejo button{margin-top:auto}
+select{width:100%;border-radius:12px;margin-top:24px}
+pre{background:#04050d;border-radius:14px;padding:22px;overflow:auto;max-height:440px;font-size:.85rem}
+footer{margin-top:120px;border-top:1px solid var(--linea);padding-top:40px;padding-bottom:60px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
-<nav><a href="#idea">La idea</a><a href="#jugar">Jugar</a><a href="#datos">Resultados</a><a href="#espejos">Espejismos</a><a href="#explorar">Explorar</a></nav>
-<main>
-<h1>MIRAXIOM</h1>
-<p style="text-align:center">Una IA puede escribir una regla que aprueba respuestas equivocadas.</p>
+<nav class="ancho"><b>MIRAXIOM</b><span><a href="#jugar">Entendelo</a><a href="#datos">Resultados</a><a href="#espejos">Espejismos</a><a href="#explorar">Datos</a></span></nav>
+<header><div class="ancho">
+<h1>El código pasó la prueba. Y estaba mal.</h1>
+<p>Una IA puede escribir la regla que decide si un programa funciona. MIRAXIOM mide cuándo esa regla es un espejismo.</p>
+</div></header>
+<main class="ancho">
 
-<h2 id="idea">¿Qué es una regla?</h2>
-<p>Es un juez automático: mira la respuesta de un programa y dice <strong>aprobado</strong> o <strong>rechazado</strong>.</p>
-<h3>Regla débil: pide muy poco</h3>
-<p>Pregunta: «¿Cuál es el mayor entero menor que 10?». La respuesta correcta es 9. Un juez que solo pide «que sea menor que 10» decide así:</p>
-<table><tr><th>Respuesta</th><th>¿Es correcta?</th><th>El juez dice</th></tr>
-<tr><td>9</td><td>Sí</td><td class="cian">Aprobado</td></tr>
-<tr><td>2</td><td class="rosa">No</td><td class="rosa">Aprobado (se equivocó)</td></tr>
-<tr><td>15</td><td class="rosa">No</td><td class="cian">Rechazado</td></tr></table>
-<p>Ese «aprobado» equivocado es un <strong>espejismo</strong>.</p>
-<h3>Regla completa: no deja colar nada malo</h3>
-<p>Se arregla agregando lo que faltaba: «y el número siguiente ya no puede ser menor que 10». El 2 falla, porque 3 también es menor que 10. El 9 pasa, porque 10 no lo es.</p>
-<h3>¿Por qué pasa?</h3>
-<p>Escribimos lo primero que se nos ocurre y olvidamos lo obvio. Si solo probamos la respuesta correcta, las dos reglas se ven iguales. La diferencia aparece al probar respuestas malas.</p>
+<section id="jugar"><h2>Descubrilo en un minuto</h2>
+<p>Una regla <strong>débil</strong> deja pasar alguna respuesta mala. Una regla <strong>completa</strong> aprueba la buena y ninguna mala. Agregá condiciones hasta que no se cuele nada.</p>
+<div class="tablero"><div class="grupo" id="retos"></div><p id="problema"></p>
+<div class="grupo" id="condiciones"></div><div class="cartas" id="cartas"></div><p class="veredicto" id="veredicto" aria-live="polite"></p></div></section>
 
-<h2 id="jugar">Jugar: aprendé paso a paso</h2>
-<div id="guiado">
-<p id="progreso" class="apagado"></p><h3 id="titulo"></h3><p id="instruccion"></p>
-<div class="botones"><input id="entrada" autocomplete="off" spellcheck="false" aria-label="Tu respuesta"><button id="probar">Probar</button></div>
-<div id="respuesta" aria-live="polite"></div>
-<div class="botones"><button id="sigue" hidden>Siguiente paso</button><button id="saltar">Ir directo al nivel libre</button></div>
-</div>
-<div id="libre" hidden>
-<h3>Nivel 3: escribí tus propias reglas</h3>
-<p>Cambiá la línea del recuadro. Si te trabás, tocá «Dame una pista» o «Ver una solución».</p>
-<details><summary>Diccionario de símbolos</summary><p><code>resultado</code>: lo que devolvió el programa.<br><code>return</code>: «el juez responde».<br><code>&lt; &gt;</code>: menor que, mayor que.<br><code>&lt;= &gt;=</code>: menor o igual, mayor o igual.<br><code>===</code>: es exactamente igual.<br><code>&amp;&amp;</code>: y además.<br><code>lista.length</code>: cuántos elementos tiene la lista.</p></details>
-<p>Editá el código. Se ejecuta mientras escribís (es JavaScript, el lenguaje del navegador). Tu regla devuelve <code>true</code> para aprobar y <code>false</code> para rechazar.</p>
-<div class="botones" id="retos"></div>
-<p id="enunciado"></p>
-<pre id="firma"></pre><textarea id="editor" spellcheck="false" aria-label="Tu regla"></textarea><p class="apagado">}</p>
-<div class="botones" id="ayudas"></div><p id="ayuda" class="apagado"></p>
-<div id="aviso" aria-live="polite"></div><div id="respuestas"></div>
+<section id="datos"><h2>Qué encontramos</h2>
+<p>50 funciones de MBPP, un modelo (Gemini 3.5 Flash-Lite) y tres formas de pedirle la regla.</p>
+<div class="tabla"><table><tr><th>Estrategia</th><th>Aceptaban el código correcto</th><th>Siguen válidas tras el estrés</th><th>Sabotajes detectados</th></tr>
+<tr><td>Directa</td><td>66%</td><td>46 a 54%</td><td>100%</td></tr>
+<tr><td>Guiada</td><td>78%</td><td>62 a 64%</td><td>100%</td></tr>
+<tr><td>Propiedades</td><td>68%</td><td>50 a 56%</td><td>98%</td></tr></table></div>
+<p>Con muchas más entradas, varias reglas dejaron de aceptar el código correcto. Y la ventaja de la estrategia guiada sobre la directa depende de las entradas: con ceros p = 0,008; sin ceros p = 0,062. Todavía no la damos por demostrada.</p>
+<p class="suave">Detección medida con las entradas originales, sobre 265 sabotajes de 32 funciones. <a href="https://github.com/Neverland-atelier/Miraxiom/blob/main/results/INFORME.md">Informe de la prueba de estrés</a>.</p></section>
 
-</div>
-<h2 id="datos">Qué medimos</h2>
-<p>Tomamos 50 funciones de MBPP y pedimos a Gemini 3.5 Flash-Lite una regla para cada una, de tres formas. Después rompimos el código a propósito (sabotajes) y contamos cuántos atrapaba cada regla.</p>
-<table><tr><th>Cómo se pidió</th><th>Aceptan el código correcto</th><th>Sabotajes detectados</th></tr>
-<tr><td>Directa, sin más</td><td>66%</td><td>100%</td></tr>
-<tr><td>Guiada, analizando casos límite</td><td>78%</td><td>100%</td></tr>
-<tr><td>Propiedades, sin recalcular</td><td>68%</td><td>98%</td></tr></table>
-<p class="apagado">Detección sobre 265 sabotajes de las 32 funciones con las tres reglas válidas. Porcentajes redondeados.</p>
-<p>Un 100% no tranquiliza: muchas reglas vuelven a calcular la respuesta y la comparan, en vez de describirla.</p>
+<section id="espejos"><h2>Siete espejismos</h2>
+<p>Cuatro reglas piden demasiado poco, y las cuatro salieron de la estrategia «propiedades».</p><div class="rejilla" id="graves"></div>
+<p>Otras tres solo confunden <code>0</code> o <code>None</code> con <code>False</code>.</p><div class="rejilla" id="leves"></div></section>
 
-<h2 id="espejos">Los siete espejismos</h2>
-<p>Son reglas reales de la IA que aprobaron el código correcto y también algún código roto.</p>
-<h3>Uno explicado: tarea 89</h3>
-<p>La IA solo pidió que el resultado fuera un entero menor que N. Con N = 10, un programa roto que devuelve 8 pasa, y otro que devuelve 0 también. Fueron 2 de 5 sabotajes.</p>
-<p>Abajo, cada punto es un sabotaje y los rosas se escaparon. Tocá «Ver regla» para leerla. </p><p><strong>Al revisarlas vimos dos grupos.</strong> Cuatro reglas piden demasiado poco (89, 633, 392 y 84), y las cuatro son de «propiedades». Las otras tres (91, 79 y 454) solo dejan pasar <code>0</code> o <code>None</code> en lugar de <code>False</code>: es un problema de tipo, mucho más leve.</p>
-<div id="lista"></div>
-
-<h2 id="explorar">Explorar las 150 reglas</h2>
-<p><strong>Directa:</strong> «escribí la regla». Es lo mínimo que se le puede pedir.<br>
-<strong>Guiada:</strong> primero debe pensar los casos límite, como listas vacías o negativos.<br>
-<strong>Propiedades:</strong> tiene prohibido resolver el problema otra vez; solo puede describir cómo es una respuesta correcta.</p>
-<p>Elegí un problema (en inglés, como en MBPP) y qué querés ver.</p>
+<section id="explorar"><h2>Revisá la evidencia</h2>
+<p>El código, las reglas de la IA y su resultado, problema por problema.</p>
 <select id="tarea" aria-label="Problema"><option>Cargando…</option></select>
-<div class="botones" id="pestanas"></div><p id="estado"></p><pre id="codigo"></pre>
-
-<h2>Lo que todavía no sabemos</h2>
-<p>Las reglas se probaron con pocos ejemplos, sin demostraciones formales. Usamos un solo modelo, que pudo haber visto MBPP al entrenarse.</p>
-<p><a href="https://github.com/Neverland-atelier/Miraxiom">Ver el código y los datos en GitHub</a></p>
+<div class="grupo" id="pestanas"></div><p id="estado" class="suave"></p><pre id="codigo"></pre></section>
 </main>
+<footer class="ancho suave"><p>Límites: un solo modelo, posible contaminación de MBPP, evaluación por ejemplos y sin demostraciones formales.</p>
+<p><a href="https://github.com/Neverland-atelier/Miraxiom">Código y datos en GitHub</a></p></footer>
 <script>
-const $=i=>document.getElementById(i);
+const $=i=>document.getElementById(i),L=[3,1,3,2];
+const veces=(a,x)=>a.filter(v=>v===x).length;
+function boton(caja,texto,accion){const b=document.createElement('button');b.textContent=texto;b.onclick=accion;$(caja).append(b);return b}
 const RETOS=[
-{nombre:'1. Número',texto:'Un programa debe dar el mayor entero menor que n.',args:['n'],casos:[[10],[0]],bueno:'return n - 1',
-malos:['return 2','return -500','return n - 0.5','return n + 5'],inicio:'return resultado < n;',
-pista:'Aprobás números menores que n. ¿Cómo sabés que no hay otro más cercano? Mirá resultado + 1.',
-solucion:'return Number.isInteger(resultado) && resultado < n && resultado + 1 >= n;'},
-{nombre:'2. Ordenar',texto:'Un programa debe ordenar una lista de números.',args:['lista'],casos:[[[3,1,3,2]],[[5,4]]],bueno:'return lista.sort((a, b) => a - b)',
-malos:['return []','return [...new Set(lista)].sort()','return lista.map(() => Math.min(...lista))','return lista','return [1, 2, 2, 3]'],
-inicio:'return resultado.every((v, i) => i === 0 || resultado[i-1] <= v);',
-pista:'Una lista vacía está ordenada. Exigí el mismo length y que cada número aparezca las mismas veces (usá filter).',
-solucion:'const veces = (a, x) => a.filter(v => v === x).length;\nreturn resultado.length === lista.length\n  && resultado.every((v, i) => i === 0 || resultado[i-1] <= v)\n  && lista.every(x => veces(lista, x) === veces(resultado, x));'},
-{nombre:'3. Caso real: la tienda',texto:'Tu tienda descuenta un cupón. Probaste 100 con cupón 20, dio 80 y publicaste. Después un cliente compró algo de 10 con ese cupón: el total salió -10. ¿Qué regla lo habría frenado? El total correcto nunca baja de 0.',
-args:['precio','cupon'],casos:[[100,20],[10,20]],bueno:'return Math.max(precio - cupon, 0)',
-malos:['return precio - cupon','return precio','return 0','return 80'],inicio:'return resultado <= precio;',
-pista:'Separá dos casos: si el precio alcanza para el cupón, y si no alcanza.',
-solucion:'if (precio >= cupon) return resultado + cupon === precio;\nreturn resultado === 0;'}];
-let reto=0;
-const crear=(q,cuerpo)=>new Function(...q.args,cuerpo);
-const copia=v=>JSON.parse(JSON.stringify(v));
-function evaluar(k,texto){
-  const q=RETOS[k],regla=new Function(...q.args,'resultado',texto);
-  return [q.bueno,...q.malos].map(programa=>{
-    const corridas=q.casos.map(c=>{const dio=crear(q,programa)(...copia(c));return {c,dio,ok:regla(...copia(c),copia(dio))===true,mal:JSON.stringify(dio)!==JSON.stringify(crear(q,q.bueno)(...copia(c)))}});
-    const ver=corridas.find(x=>!x.ok)||corridas.find(x=>x.mal)||corridas[0];
-    return {programa,aprobado:corridas.every(x=>x.ok),...ver};
-  });
-}
+{n:'El número',p:'Buscamos el mayor entero menor que 10.',buena:9,malas:[2,9.5,-500,15],c:[['Es menor que 10',r=>r<10],['Es entero',r=>Number.isInteger(r)],['El siguiente ya no es menor que 10',r=>r+1>=10],['Es positivo',r=>r>0]]},
+{n:'La lista',p:'Hay que ordenar la lista [3, 1, 3, 2].',buena:[1,2,3,3],malas:[[],[1,2,3],[1,1,1,1],[3,1,3,2]],c:[['Está ordenada',r=>r.every((v,i)=>!i||r[i-1]<=v)],['Tiene el mismo largo',r=>r.length===L.length],['Solo usa esos números',r=>r.every(v=>L.includes(v))],['Cada número aparece igual',r=>r.length===L.length&&L.every(v=>veces(L,v)===veces(r,v))]]},
+{n:'La tienda',p:'Un producto cuesta 10 y el cliente tiene un cupón de 20. ¿Cuánto paga?',buena:0,malas:[-10,10,5],c:[['No supera el precio',r=>r<=10],['No es negativo',r=>r>=0],['Si el cupón cubre todo, paga 0',r=>r===0]]}];
+let q,activas;
 function jugar(){
-  const q=RETOS[reto],aviso=$('aviso');let filas;
-  try{filas=evaluar(reto,$('editor').value)}catch(e){$('respuestas').textContent='';aviso.innerHTML='<div class="aviso"></div>';aviso.firstChild.textContent='El código todavía no corre: '+e.message;return}
-  const [bueno,...malos]=filas,colados=malos.filter(f=>f.aprobado);
-  const [ok,msg]=!bueno.aprobado?[false,'Demasiado estricta: rechaza el programa correcto.']
-    :colados.length?[false,`Regla débil: aprueba ${colados.length} programa(s) roto(s). El primero es «${colados[0].programa}».`]
-    :[true,'Completa para estas pruebas: solo pasa el programa correcto.'];
-  aviso.innerHTML=`<div class="aviso${ok?' bien':''}"></div>`;aviso.firstChild.textContent=msg;
-  $('respuestas').textContent='';
-  filas.forEach((f,i)=>{const d=document.createElement('div');d.className='fila';
-    const a=document.createElement('span'),b=document.createElement('span');
-    a.textContent=`${i?'Programa roto':'Programa correcto'} «${f.programa}»: con ${q.args.map((n,j)=>n+' = '+JSON.stringify(f.c[j])).join(' y ')} devuelve ${JSON.stringify(f.dio)}`;
-    b.textContent=f.aprobado?(i?'Se coló':'Aprobado'):(i?'Frenado':'Rechazado mal');b.className=f.aprobado===!i?'cian':'rosa';d.append(a,b);$('respuestas').append(d)});
+  [...$('condiciones').children].forEach((b,i)=>{const on=activas.has(i);b.className=on?'on':'';b.setAttribute('aria-pressed',on);b.textContent=(on?'✓ ':'+ ')+q.c[i][0]});
+  const pasa=r=>[...activas].every(i=>q.c[i][1](r));let coladas=0;$('cartas').textContent='';
+  [q.buena,...q.malas].forEach((r,i)=>{const ok=pasa(r);if(i&&ok)coladas++;const d=document.createElement('div');
+    d.className='carta '+(!i?(ok?'ok':'colada'):ok?'colada':'frenada');
+    d.innerHTML=`<strong>${Array.isArray(r)?'['+r.join(', ')+']':r}</strong>${!i?'correcta':ok?'se cuela':'frenada'}`;$('cartas').append(d)});
+  $('veredicto').textContent=coladas?`Regla débil: ${coladas===1?'todavía se cuela una impostora':'se cuelan '+coladas+' impostoras'}.`:'Regla completa para estas respuestas: solo pasa la correcta.';
 }
 function elegir(k){
-  reto=k;const q=RETOS[k];
-  [...$('retos').children].forEach((b,i)=>b.className=i===k?'activo':'');
-  $('enunciado').textContent=q.texto;$('firma').textContent=`function cumple(${[...q.args,'resultado'].join(', ')}) {`;
-  $('editor').value=q.inicio;$('ayuda').textContent='';jugar();
+  q=RETOS[k];activas=new Set([0]);[...$('retos').children].forEach((b,i)=>b.className=i===k?'on':'');
+  $('problema').textContent=q.p;$('condiciones').textContent='';
+  q.c.forEach((x,i)=>boton('condiciones','',()=>{activas.has(i)?activas.delete(i):activas.add(i);jugar()}));jugar();
 }
-function boton(caja,texto,accion){const b=document.createElement('button');b.textContent=texto;b.onclick=()=>accion(b);$(caja).append(b);return b}
-RETOS.forEach((q,i)=>boton('retos',q.nombre,()=>elegir(i)));
-boton('ayudas','Dame una pista',()=>{$('ayuda').textContent=RETOS[reto].pista});
-boton('ayudas','Ver una solución',()=>{$('editor').value=RETOS[reto].solucion;jugar()});
-$('editor').oninput=jugar;elegir(0);
+RETOS.forEach((r,i)=>boton('retos',r.n,()=>elegir(i)));elegir(0);
 
-const porQue=v=>!(v<10)?`${v} no es menor que 10.`:!Number.isInteger(v)?`${v} no es un número entero.`:v<9?`${v} es menor que 10, pero ${v+1} también: hay uno más cercano.`:`${v} es la respuesta correcta.`;
-const numero=(t,quiero,bien)=>{const v=Number(t.replace(',','.'));if(!t.trim()||Number.isNaN(v))return [false,'Escribí un número, por ejemplo 7.'];return quiero(v)?[true,bien(v)]:[false,porQue(v)]};
-const juez=(texto,frenar,bien)=>{
-  const c=texto.trim().replace(/^return\s+/,'').replace(/;$/,'');
-  if(!c.includes('resultado'))return [false,'Falta la palabra resultado, en minúsculas. El juez necesita saber QUÉ número comparar. Ejemplo: resultado < 10'];
-  if(/(<|>|&&|\+)$/.test(c))return [false,'La línea quedó cortada: falta algo después del último símbolo.'];
-  if((c.split('(').length)!==(c.split(')').length))return [false,'Hay un paréntesis sin cerrar o de más.'];
-  if(/(^|[^&])&($|[^&])/.test(c))return [false,'Para decir «y además» van dos signos juntos: &&'];
-  let f;try{f=new Function('resultado','return ('+c+')');f(9)}catch(e){return [false,'La computadora no entiende la línea. Revisá mayúsculas y puntos: se escribe Number.isInteger(resultado).']}
-  const pruebas=[9,15,9.5,2,-500,8];
-  const lista='\n\nProbamos tu juez con estas respuestas (solo 9 es correcta):\n'+pruebas.map(v=>`${v}: ${f(v)===true?(v===9?'aprobada, bien':'se coló'):(v===9?'rechazada, mal':'frenada, bien')}`).join('\n');
-  if(f(9)!==true)return [false,'Tu juez rechaza el 9, que es correcto.'+lista];
-  const colado=frenar.find(v=>f(v)!==false);
-  return colado===undefined?[true,bien+lista]:[false,`Todavía aprueba ${colado}. ${porQue(colado)}`+lista];
-};
-const PASOS=[
-['Nivel 1: sos el programa','Un programa debe dar el mayor entero menor que 10. Escribí la respuesta correcta.','un número',t=>numero(t,v=>v===9,()=>'Correcto: es el 9.')],
-['Nivel 1: hacé trampa','El juez solo revisa que sea menor que 10. Escribí una respuesta equivocada que igual apruebe.','un número',t=>numero(t,v=>v<10&&v!==9,v=>`Lo lograste: el juez aprueba ${v}. Eso es un espejismo.`)],
-['Nivel 2: ahora sos el juez','Vas a escribir la primera condición. resultado es el número que respondió el programa. El símbolo < significa «es menor que». Entonces «el resultado es menor que 10» se escribe así: resultado < 10','tu condición',t=>juez(t,[15],'Tu juez ya frena el 15. Pero todavía deja pasar otras cosas.')],
-['Nivel 2: frená los decimales','El 9.5 es menor que 10, pero no es entero (tiene decimales). Hay que sumar una segunda condición:\n\n&& significa «y además».\nNumber.isInteger(resultado) pregunta «¿resultado es un número sin decimales?».\n\nEscribí las dos juntas: resultado < 10 && Number.isInteger(resultado)','tu condición',t=>juez(t,[15,9.5],'Sin decimales. Pero el 2 todavía pasa.')],
-['Nivel 2: completá la regla','Ahora frená el 2 vos. Agregá con && que el número siguiente, resultado + 1, ya no sea menor que 10.\n\nEl símbolo >= significa «es mayor o igual que», o sea «ya no es menor».\nEscribí tu regla anterior y agregale al final: && resultado + 1 >= 10','tu condición',t=>juez(t,[15,9.5,2,-500,8],'Regla completa: solo pasa el 9.')]];
-let paso=0;
-function ponerPaso(){
-  const [titulo,texto,hueco]=PASOS[paso];
-  $('progreso').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('titulo').textContent=titulo;$('instruccion').textContent=texto;
-  $('entrada').value='';$('entrada').placeholder=hueco;$('respuesta').textContent='';$('respuesta').className='';$('sigue').hidden=true;
+let datos;const NOMBRES={original:'Código original',directo:'Directa',guiado:'Guiada',propiedades:'Propiedades'};
+function mostrar(e){
+  if(!datos)return;const [fs,specs,filas]=datos,id=$('tarea').value,f=fs.find(x=>x.task_id==id);
+  $('pestanas').textContent='';for(const k in NOMBRES)boton('pestanas',NOMBRES[k],()=>mostrar(k)).className=k===e?'on':'';
+  const clave=Object.keys(specs).find(k=>k.startsWith(id+'|'+e+'|')),v=filas.find(x=>x.tarea==id&&x.estrategia===e);
+  $('codigo').textContent=e==='original'?f.code:specs[clave]||'No disponible';
+  $('estado').textContent=e==='original'?'El programa correcto.':!v?'Sin evaluar.':!v.valida?'Rechazó el código correcto.':`Atrapó ${v.detectados} de ${v.mutantes} sabotajes.`;
 }
-function probar(){
-  const [ok,msg]=PASOS[paso][3]($('entrada').value);
-  $('respuesta').className='aviso'+(ok?' bien':'');$('respuesta').textContent=msg;$('sigue').hidden=!ok;
-}
-const abrirLibre=()=>{$('guiado').hidden=true;$('libre').hidden=false};
-$('probar').onclick=probar;$('saltar').onclick=abrirLibre;
-$('entrada').onkeydown=e=>{if(e.key==='Enter')probar()};
-$('sigue').onclick=()=>{if(++paso<PASOS.length)ponerPaso();else abrirLibre()};
-ponerPaso();
-
-let datos=null;
-const NOMBRES={directo:'Directa',guiado:'Guiada',propiedades:'Propiedades'};
-function mostrar(estrategia){
-  if(!datos)return;
-  const [fs,specs,filas]=datos,f=fs.find(x=>x.task_id==$('tarea').value);
-  $('pestanas').textContent='';
-  for(const e of ['original',...Object.keys(NOMBRES)])
-    boton('pestanas',NOMBRES[e]||'Código original',()=>mostrar(e)).className=e===estrategia?'activo':'';
-  const clave=Object.keys(specs).find(k=>k.startsWith(f.task_id+'|'+estrategia+'|'));
-  const v=filas.find(x=>x.tarea==f.task_id&&x.estrategia===estrategia);
-  $('codigo').textContent=estrategia==='original'?f.code:(specs[clave]||'No disponible');
-  $('estado').textContent=estrategia==='original'?'Así es el programa correcto.':!v?'Sin evaluar.':!v.valida?'Esta regla rechazó el código correcto, así que no sirve.':`Atrapó ${v.detectados} de ${v.mutantes} sabotajes.`;
-}
-[[89,'propiedades',2,5],[91,'guiado',1,7],[633,'propiedades',5,8],[79,'directo',1,10],[454,'guiado',1,7],[392,'propiedades',9,12],[84,'propiedades',3,13]].forEach(([t,e,x,n])=>{
-  const d=document.createElement('div');d.className='fila';d.id='e'+t;
-  d.innerHTML=`<span>Tarea ${t}, ${NOMBRES[e].toLowerCase()}<br>${Array.from({length:n},(_,i)=>`<i class="punto${i<x?' escapa':''}"></i>`).join('')} <span class="apagado">escapan ${x} de ${n}</span></span>`;
-  $('lista').append(d);
-  boton(d.id,'Ver regla',()=>{if(!datos)return;$('tarea').value=t;mostrar(e);$('explorar').scrollIntoView()});
+[['graves',89,'propiedades',2,5,'Pide «menor que N», pero no «el más cercano».'],
+['graves',633,'propiedades',5,8,'Acepta casi cualquier número que no sea negativo.'],
+['graves',392,'propiedades',9,12,'Solo exige que el resultado sea al menos n.'],
+['graves',84,'propiedades',3,13,'Fuera de los casos base, acepta cualquier entero positivo.'],
+['leves',91,'guiado',1,7,'En Python, 0 == False. El 0 pasa como si fuera False.'],
+['leves',79,'directo',1,10,'Un 0 pasa como False al compararlo.'],
+['leves',454,'guiado',1,7,'La propia regla permite None en lugar de False.']].forEach(([g,t,e,x,n,razon])=>{
+  const d=document.createElement('article');d.className='espejo';
+  d.innerHTML=`<b>Tarea ${t}</b><span class="suave">${NOMBRES[e]}: escapan ${x} de ${n} sabotajes</span><p>${razon}</p>`;
+  const b=document.createElement('button');b.textContent='Ver la regla';
+  b.onclick=()=>{if(!datos)return;$('tarea').value=t;mostrar(e);$('explorar').scrollIntoView()};d.append(b);$(g).append(d);
 });
-const PORQUE={
-89:'Falta una condición: pide «menor que N», pero no «el más cercano».',
-91:'Confusión de tipo: en Python 0 == False es verdadero, así que un 0 pasa como si fuera False.',
-633:'Pide muy poco: con dos o más números, acepta cualquier resultado que no sea negativo. Una suma de 0 o de 77 pasa igual que la correcta, 47.',
-79:'Confusión de tipo: un 0 pasa como False porque la regla compara con ==.',
-454:'La propia regla permite None cuando no hay coincidencia, en lugar de exigir False.',
-392:'Pide muy poco: solo que el resultado sea al menos n. Con n = 60 el correcto es 106, pero 60 o 157 también pasan.',
-84:'Pide muy poco: fuera de n = 1 y 2, acepta cualquier entero positivo.'};
-for(const [k,texto] of Object.entries(PORQUE)){const q=document.createElement('div');q.textContent=texto;$('e'+k).firstChild.append(q)}
 const leer=r=>fetch('https://raw.githubusercontent.com/Neverland-atelier/Miraxiom/main/'+r).then(x=>{if(!x.ok)throw 0;return x.json()});
-Promise.all([leer('data/funciones.json'),leer('results/specs.json'),leer('results/evaluacion.json')]).then(d=>{
+Promise.all(['data/funciones.json','results/specs.json','results/evaluacion.json'].map(leer)).then(d=>{
   datos=d;$('tarea').textContent='';
-  for(const f of d[0]){const o=document.createElement('option');o.value=f.task_id;o.textContent=f.task_id+': '+(f.prompt.length>60?f.prompt.slice(0,60)+'…':f.prompt);$('tarea').append(o)}
+  for(const f of d[0]){const o=document.createElement('option');o.value=f.task_id;o.textContent=f.task_id+': '+f.prompt.slice(0,70);$('tarea').append(o)}
   $('tarea').onchange=()=>mostrar('original');mostrar('original');
 }).catch(()=>{$('estado').textContent='No se pudieron cargar los datos. Recargá la página.'});
 </script></body></html>
