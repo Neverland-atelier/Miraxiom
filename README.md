@@ -1,45 +1,68 @@
-# 🪞 MIRAXIOM
+<div align="center">
 
-**Cuando una demostración correcta no demuestra nada**
+<img src="docs/banner.svg" alt="MIRAXIOM" width="100%">
 
-![estado](https://img.shields.io/badge/estado-en%20desarrollo-orange)
-![python](https://img.shields.io/badge/python-3.10%2B-blue)
+![estado](https://img.shields.io/badge/estado-en%20desarrollo-ff7ac6?style=for-the-badge)
+![python](https://img.shields.io/badge/python-3.10+-5ee7ff?style=for-the-badge&logo=python&logoColor=white)
+![tema](https://img.shields.io/badge/IA%20%2B%20verificación-b78cff?style=for-the-badge)
 
-¿Las especificaciones que escriben los modelos de lenguaje capturan lo que de verdad queríamos?
+### ¿Las especificaciones escritas por IA capturan lo que de verdad queríamos?
 
-```mermaid
-flowchart LR
-    A[50-100 funciones] --> B[El modelo escribe la spec]
-    A --> C[Mutantes por taxonomía]
-    B --> D{¿Acepta el código correcto?}
-    D -->|sí| E{¿Detecta el mutante?}
-    C --> E
-    E --> F[Resultados por prompt y modelo]
+</div>
+
+---
+
+## 🏜️ El espejismo
+
+La regla dice: **"el resultado debe estar ordenado"**. Este código la cumple:
+
+```python
+def ordenar(lista):
+    return []   # ¡ordenado... y completamente inútil!
 ```
 
-## El problema en 10 segundos
+> [!WARNING]
+> Pasar la verificación no significa hacer lo correcto.
 
-"El resultado está ordenado" también se cumple si la función devuelve siempre `[]`.
+| Sabotaje en la demo | Regla débil | Regla completa |
+|---|:---:|:---:|
+| Devolver `[]` | ❌ pasa | ✅ detectado |
+| Perder un elemento | ❌ pasa | ✅ detectado |
+| Borrar duplicados | ❌ pasa | ✅ detectado |
+| Invertir el orden | ✅ detectado | ✅ detectado |
 
 ```bash
 python demo.py
 ```
 
-## Diseño del experimento
+## 🔬 El experimento
 
-| Elemento | Decisión |
-|---|---|
-| Datos | 50-100 funciones de MBPP o HumanEval |
-| Prompts | Directo vs. guiado (precondiciones, postcondiciones, invariantes) |
-| Mutaciones | Condiciones de borde, valores por defecto, operadores |
-| Métricas | Specs válidas y tasa de mutantes detectados |
+```mermaid
+flowchart TD
+    A([📚 50-100 funciones]) --> B[🤖 La IA escribe la regla]
+    A --> C[🧨 Generador de sabotajes]
+    B --> D{¿Acepta el código correcto?}
+    D -->|No| X[🚫 Regla inválida]
+    D -->|Sí| E{¿Detecta el sabotaje?}
+    C --> E
+    E -->|Sí| F[✅ Detectado]
+    E -->|No| G[🏜️ Espejismo]
+    classDef ia fill:#2b1459,stroke:#b78cff,color:#fff
+    classDef bien fill:#063b32,stroke:#3ee6a8,color:#fff
+    classDef mal fill:#4a0f2e,stroke:#ff7ac6,color:#fff
+    class A,B,C,D,E ia
+    class F bien
+    class X,G mal
+```
 
-## Estado
+Comparamos dos formas de pedir la regla: **directa** y **guiada** (precondiciones, postcondiciones e invariantes).
+
+## 🗺️ Hoja de ruta
 
 - [x] Demo del problema
 - [ ] Selección del dataset
-- [ ] Generador de mutantes
+- [ ] Generador de sabotajes
 - [ ] Experimentos con modelos
 - [ ] Resultados y gráficos
 
-Todavía no hay resultados experimentales.
+<sub>La demo es un ejemplo ilustrativo. Todavía no hay resultados experimentales.</sub>
