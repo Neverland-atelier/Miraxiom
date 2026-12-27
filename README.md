@@ -12,7 +12,7 @@
 
 ---
 
-## 🏜️ El espejismo
+## 01 · El espejismo
 
 La regla dice: **"el resultado debe estar ordenado"**. Este código la cumple:
 
@@ -26,27 +26,27 @@ def ordenar(lista):
 
 | Sabotaje en la demo | Regla débil | Regla completa |
 |---|:---:|:---:|
-| Devolver `[]` | ❌ pasa | ✅ detectado |
-| Perder un elemento | ❌ pasa | ✅ detectado |
-| Borrar duplicados | ❌ pasa | ✅ detectado |
-| Invertir el orden | ✅ detectado | ✅ detectado |
+| Devolver `[]` | `NO DETECTADO` | `DETECTADO` |
+| Perder un elemento | `NO DETECTADO` | `DETECTADO` |
+| Borrar duplicados | `NO DETECTADO` | `DETECTADO` |
+| Invertir el orden | `DETECTADO` | `DETECTADO` |
 
 ```bash
 python demo.py
 ```
 
-## 🔬 El experimento
+## 02 · El experimento
 
 ```mermaid
 flowchart TD
-    A([📚 50-100 funciones]) --> B[🤖 La IA escribe la regla]
-    A --> C[🧨 Generador de sabotajes]
+    A([50-100 funciones]) --> B[La IA escribe la regla]
+    A --> C[Generador de sabotajes]
     B --> D{¿Acepta el código correcto?}
-    D -->|No| X[🚫 Regla inválida]
+    D -->|No| X[Regla inválida]
     D -->|Sí| E{¿Detecta el sabotaje?}
     C --> E
-    E -->|Sí| F[✅ Detectado]
-    E -->|No| G[🏜️ Espejismo]
+    E -->|Sí| F[Detectado]
+    E -->|No| G[Espejismo]
     classDef ia fill:#2b1459,stroke:#b78cff,color:#fff
     classDef bien fill:#063b32,stroke:#3ee6a8,color:#fff
     classDef mal fill:#4a0f2e,stroke:#ff7ac6,color:#fff
@@ -57,7 +57,7 @@ flowchart TD
 
 Comparamos dos formas de pedir la regla: **directa** y **guiada** (precondiciones, postcondiciones e invariantes).
 
-## 🗺️ Hoja de ruta
+## 03 · Hoja de ruta
 
 - [x] Demo del problema
 - [ ] Selección del dataset
