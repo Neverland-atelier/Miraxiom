@@ -25,6 +25,7 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{padding:10px 6px
 .punto{display:inline-block;width:12px;height:12px;margin:1px;border-radius:50%;background:#4b4780}.punto.escapa{background:var(--rosa)}
 textarea{width:100%;min-height:110px;background:#05060f;color:var(--cian);border:1px solid var(--cian);border-radius:8px;padding:14px;font:15px/1.6 monospace}
 code{color:var(--cian)}
+#entrada{flex:1;min-width:0;width:auto;height:auto;font:16px monospace;padding:10px;margin:0;background:#05060f;color:var(--cian);border:1px solid var(--cian);border-radius:8px}
 </style></head><body>
 <nav><a href="#idea">La idea</a><a href="#jugar">Jugar</a><a href="#datos">Resultados</a><a href="#espejos">Espejismos</a><a href="#explorar">Explorar</a></nav>
 <main>
@@ -45,14 +46,23 @@ code{color:var(--cian)}
 <h3>¿Por qué pasa?</h3>
 <p>Escribimos lo primero que se nos ocurre y olvidamos lo obvio. Si solo probamos la respuesta correcta, las dos reglas se ven iguales. La diferencia aparece al probar respuestas malas.</p>
 
-<h2 id="jugar">Jugar: escribí tu propia regla</h2>
+<h2 id="jugar">Jugar: aprendé paso a paso</h2>
+<div id="guiado">
+<p id="progreso" class="apagado"></p><h3 id="titulo"></h3><p id="instruccion"></p>
+<div class="botones"><input id="entrada" autocomplete="off" spellcheck="false" aria-label="Tu respuesta"><button id="probar">Probar</button></div>
+<div id="respuesta" aria-live="polite"></div>
+<div class="botones"><button id="sigue" hidden>Siguiente paso</button><button id="saltar">Ir directo al nivel libre</button></div>
+</div>
+<div id="libre" hidden>
+<h3>Nivel 3: escribí tus propias reglas</h3>
 <p>Editá el código. Se ejecuta mientras escribís (es JavaScript, el lenguaje del navegador). Tu regla devuelve <code>true</code> para aprobar y <code>false</code> para rechazar.</p>
 <div class="botones" id="retos"></div>
 <p id="enunciado"></p>
-<pre id="firma"></pre><textarea id="editor" spellcheck="false" aria-label="Tu regla"></textarea><pre>}</pre>
+<pre id="firma"></pre><textarea id="editor" spellcheck="false" aria-label="Tu regla"></textarea><p class="apagado">}</p>
 <div class="botones" id="ayudas"></div><p id="ayuda" class="apagado"></p>
 <div id="aviso" aria-live="polite"></div><div id="respuestas"></div>
 
+</div>
 <h2 id="datos">Qué medimos</h2>
 <p>Tomamos 50 funciones de MBPP y pedimos a Gemini 3.5 Flash-Lite una regla para cada una, de tres formas. Después rompimos el código a propósito (sabotajes) y contamos cuántos atrapaba cada regla.</p>
 <table><tr><th>Cómo se pidió</th><th>Aceptan el código correcto</th><th>Sabotajes detectados</th></tr>
@@ -120,8 +130,8 @@ function jugar(){
   $('respuestas').textContent='';
   filas.forEach((f,i)=>{const d=document.createElement('div');d.className='fila';
     const a=document.createElement('span'),b=document.createElement('span');
-    a.textContent=`${i?'Roto':'Correcto'}: ${f.programa}  |  ${q.args.map((n,j)=>n+' = '+JSON.stringify(f.c[j])).join(', ')}  →  ${JSON.stringify(f.dio)}`;
-    b.textContent=f.aprobado?'Aprobado':'Rechazado';b.className=f.aprobado===!i?'cian':'rosa';d.append(a,b);$('respuestas').append(d)});
+    a.textContent=`${i?'Programa roto':'Programa correcto'} «${f.programa}»: con ${q.args.map((n,j)=>n+' = '+JSON.stringify(f.c[j])).join(' y ')} devuelve ${JSON.stringify(f.dio)}`;
+    b.textContent=f.aprobado?(i?'Se coló':'Aprobado'):(i?'Frenado':'Rechazado mal');b.className=f.aprobado===!i?'cian':'rosa';d.append(a,b);$('respuestas').append(d)});
 }
 function elegir(k){
   reto=k;const q=RETOS[k];
@@ -134,6 +144,38 @@ RETOS.forEach((q,i)=>boton('retos',q.nombre,()=>elegir(i)));
 boton('ayudas','Dame una pista',()=>{$('ayuda').textContent=RETOS[reto].pista});
 boton('ayudas','Ver una solución',()=>{$('editor').value=RETOS[reto].solucion;jugar()});
 $('editor').oninput=jugar;elegir(0);
+
+const porQue=v=>!(v<10)?`${v} no es menor que 10.`:!Number.isInteger(v)?`${v} no es un número entero.`:v<9?`${v} es menor que 10, pero ${v+1} también: hay uno más cercano.`:`${v} es la respuesta correcta.`;
+const numero=(t,quiero,bien)=>{const v=Number(t.replace(',','.'));if(!t.trim()||Number.isNaN(v))return [false,'Escribí un número, por ejemplo 7.'];return quiero(v)?[true,bien(v)]:[false,porQue(v)]};
+const juez=(t,frenar,bien)=>{
+  let f;try{f=new Function('resultado','return ('+t.trim().replace(/^return\s+/,'').replace(/;$/,'')+')')}catch(e){return [false,'Eso todavía no es código válido. Copiá el ejemplo tal cual.']}
+  try{
+    if(f(9)!==true)return [false,'Tu juez rechaza el 9, que es la respuesta correcta.'];
+    const colado=frenar.find(v=>f(v)!==false);
+    return colado===undefined?[true,bien]:[false,`Tu juez aprobó ${colado}. ${porQue(colado)}`];
+  }catch(e){return [false,'Usá la palabra resultado, escrita en minúsculas.']}
+};
+const PASOS=[
+['Nivel 1: sos el programa','Un programa debe dar el mayor entero menor que 10. Escribí la respuesta correcta.','un número',t=>numero(t,v=>v===9,()=>'Correcto: es el 9.')],
+['Nivel 1: hacé trampa','El juez solo revisa que sea menor que 10. Escribí una respuesta equivocada que igual apruebe.','un número',t=>numero(t,v=>v<10&&v!==9,v=>`Lo lograste: el juez aprueba ${v}. Eso es un espejismo.`)],
+['Nivel 2: ahora sos el juez','Escribí esto: resultado < 10','tu condición',t=>juez(t,[15],'Tu juez ya frena el 15. Pero todavía deja pasar otras cosas.')],
+['Nivel 2: frená los decimales','El 9.5 todavía pasa. Escribí: resultado < 10 && Number.isInteger(resultado). El && significa «y además».','tu condición',t=>juez(t,[15,9.5],'Sin decimales. Pero el 2 todavía pasa.')],
+['Nivel 2: completá la regla','Ahora frená el 2 vos. Agregá con && que el número siguiente, resultado + 1, ya no sea menor que 10.','tu condición',t=>juez(t,[15,9.5,2,-500,8],'Regla completa: solo pasa el 9.')]];
+let paso=0;
+function ponerPaso(){
+  const [titulo,texto,hueco]=PASOS[paso];
+  $('progreso').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('titulo').textContent=titulo;$('instruccion').textContent=texto;
+  $('entrada').value='';$('entrada').placeholder=hueco;$('respuesta').textContent='';$('respuesta').className='';$('sigue').hidden=true;
+}
+function probar(){
+  const [ok,msg]=PASOS[paso][3]($('entrada').value);
+  $('respuesta').className='aviso'+(ok?' bien':'');$('respuesta').textContent=msg;$('sigue').hidden=!ok;
+}
+const abrirLibre=()=>{$('guiado').hidden=true;$('libre').hidden=false};
+$('probar').onclick=probar;$('saltar').onclick=abrirLibre;
+$('entrada').onkeydown=e=>{if(e.key==='Enter')probar()};
+$('sigue').onclick=()=>{if(++paso<PASOS.length)ponerPaso();else abrirLibre()};
+ponerPaso();
 
 let datos=null;
 const NOMBRES={directo:'Directa',guiado:'Guiada',propiedades:'Propiedades'};
