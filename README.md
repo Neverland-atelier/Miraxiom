@@ -71,6 +71,8 @@ Comparamos tres formas de pedir la regla: **directa**, **guiada** (precondicione
 
 **Un espejismo real (tarea 89):** la regla solo exige `resultado < N`, sin pedir que sea el número más cercano.
 
+**Revisión de los espejismos:** de 7 casos, 4 son reglas que piden demasiado poco (todas de «propiedades») y 3 solo confunden `0` o `None` con `False`. Detalle en [revision.md](results/revision.md).
+
 **Límites:** las reglas se evalúan con pruebas por ejemplos, no con demostraciones formales; un solo modelo, pocas entradas por función, posible contaminación de MBPP y reglas que recalculan la solución pese a la instrucción.
 
 ## 04 · Hoja de ruta

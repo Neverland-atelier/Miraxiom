@@ -26,6 +26,7 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{padding:10px 6px
 textarea{width:100%;min-height:110px;background:#05060f;color:var(--cian);border:1px solid var(--cian);border-radius:8px;padding:14px;font:15px/1.6 monospace}
 code{color:var(--cian)}
 #entrada{flex:1;min-width:0;width:auto;height:auto;font:16px monospace;padding:10px;margin:0;background:#05060f;color:var(--cian);border:1px solid var(--cian);border-radius:8px}
+#instruccion,#respuesta{white-space:pre-line}
 </style></head><body>
 <nav><a href="#idea">La idea</a><a href="#jugar">Jugar</a><a href="#datos">Resultados</a><a href="#espejos">Espejismos</a><a href="#explorar">Explorar</a></nav>
 <main>
@@ -55,6 +56,8 @@ code{color:var(--cian)}
 </div>
 <div id="libre" hidden>
 <h3>Nivel 3: escribí tus propias reglas</h3>
+<p>Cambiá la línea del recuadro. Si te trabás, tocá «Dame una pista» o «Ver una solución».</p>
+<details><summary>Diccionario de símbolos</summary><p><code>resultado</code>: lo que devolvió el programa.<br><code>return</code>: «el juez responde».<br><code>&lt; &gt;</code>: menor que, mayor que.<br><code>&lt;= &gt;=</code>: menor o igual, mayor o igual.<br><code>===</code>: es exactamente igual.<br><code>&amp;&amp;</code>: y además.<br><code>lista.length</code>: cuántos elementos tiene la lista.</p></details>
 <p>Editá el código. Se ejecuta mientras escribís (es JavaScript, el lenguaje del navegador). Tu regla devuelve <code>true</code> para aprobar y <code>false</code> para rechazar.</p>
 <div class="botones" id="retos"></div>
 <p id="enunciado"></p>
@@ -76,7 +79,7 @@ code{color:var(--cian)}
 <p>Son reglas reales de la IA que aprobaron el código correcto y también algún código roto.</p>
 <h3>Uno explicado: tarea 89</h3>
 <p>La IA solo pidió que el resultado fuera un entero menor que N. Con N = 10, un programa roto que devuelve 8 pasa, y otro que devuelve 0 también. Fueron 2 de 5 sabotajes.</p>
-<p>Abajo, cada punto es un sabotaje y los rosas se escaparon. Tocá «Ver regla» para leerla. Todavía falta revisarlas a mano.</p>
+<p>Abajo, cada punto es un sabotaje y los rosas se escaparon. Tocá «Ver regla» para leerla. </p><p><strong>Al revisarlas vimos dos grupos.</strong> Cuatro reglas piden demasiado poco (89, 633, 392 y 84), y las cuatro son de «propiedades». Las otras tres (91, 79 y 454) solo dejan pasar <code>0</code> o <code>None</code> en lugar de <code>False</code>: es un problema de tipo, mucho más leve.</p>
 <div id="lista"></div>
 
 <h2 id="explorar">Explorar las 150 reglas</h2>
@@ -147,20 +150,25 @@ $('editor').oninput=jugar;elegir(0);
 
 const porQue=v=>!(v<10)?`${v} no es menor que 10.`:!Number.isInteger(v)?`${v} no es un número entero.`:v<9?`${v} es menor que 10, pero ${v+1} también: hay uno más cercano.`:`${v} es la respuesta correcta.`;
 const numero=(t,quiero,bien)=>{const v=Number(t.replace(',','.'));if(!t.trim()||Number.isNaN(v))return [false,'Escribí un número, por ejemplo 7.'];return quiero(v)?[true,bien(v)]:[false,porQue(v)]};
-const juez=(t,frenar,bien)=>{
-  let f;try{f=new Function('resultado','return ('+t.trim().replace(/^return\s+/,'').replace(/;$/,'')+')')}catch(e){return [false,'Eso todavía no es código válido. Copiá el ejemplo tal cual.']}
-  try{
-    if(f(9)!==true)return [false,'Tu juez rechaza el 9, que es la respuesta correcta.'];
-    const colado=frenar.find(v=>f(v)!==false);
-    return colado===undefined?[true,bien]:[false,`Tu juez aprobó ${colado}. ${porQue(colado)}`];
-  }catch(e){return [false,'Usá la palabra resultado, escrita en minúsculas.']}
+const juez=(texto,frenar,bien)=>{
+  const c=texto.trim().replace(/^return\s+/,'').replace(/;$/,'');
+  if(!c.includes('resultado'))return [false,'Falta la palabra resultado, en minúsculas. El juez necesita saber QUÉ número comparar. Ejemplo: resultado < 10'];
+  if(/(<|>|&&|\+)$/.test(c))return [false,'La línea quedó cortada: falta algo después del último símbolo.'];
+  if((c.split('(').length)!==(c.split(')').length))return [false,'Hay un paréntesis sin cerrar o de más.'];
+  if(/(^|[^&])&($|[^&])/.test(c))return [false,'Para decir «y además» van dos signos juntos: &&'];
+  let f;try{f=new Function('resultado','return ('+c+')');f(9)}catch(e){return [false,'La computadora no entiende la línea. Revisá mayúsculas y puntos: se escribe Number.isInteger(resultado).']}
+  const pruebas=[9,15,9.5,2,-500,8];
+  const lista='\n\nProbamos tu juez con estas respuestas (solo 9 es correcta):\n'+pruebas.map(v=>`${v}: ${f(v)===true?(v===9?'aprobada, bien':'se coló'):(v===9?'rechazada, mal':'frenada, bien')}`).join('\n');
+  if(f(9)!==true)return [false,'Tu juez rechaza el 9, que es correcto.'+lista];
+  const colado=frenar.find(v=>f(v)!==false);
+  return colado===undefined?[true,bien+lista]:[false,`Todavía aprueba ${colado}. ${porQue(colado)}`+lista];
 };
 const PASOS=[
 ['Nivel 1: sos el programa','Un programa debe dar el mayor entero menor que 10. Escribí la respuesta correcta.','un número',t=>numero(t,v=>v===9,()=>'Correcto: es el 9.')],
 ['Nivel 1: hacé trampa','El juez solo revisa que sea menor que 10. Escribí una respuesta equivocada que igual apruebe.','un número',t=>numero(t,v=>v<10&&v!==9,v=>`Lo lograste: el juez aprueba ${v}. Eso es un espejismo.`)],
-['Nivel 2: ahora sos el juez','Escribí esto: resultado < 10','tu condición',t=>juez(t,[15],'Tu juez ya frena el 15. Pero todavía deja pasar otras cosas.')],
-['Nivel 2: frená los decimales','El 9.5 todavía pasa. Escribí: resultado < 10 && Number.isInteger(resultado). El && significa «y además».','tu condición',t=>juez(t,[15,9.5],'Sin decimales. Pero el 2 todavía pasa.')],
-['Nivel 2: completá la regla','Ahora frená el 2 vos. Agregá con && que el número siguiente, resultado + 1, ya no sea menor que 10.','tu condición',t=>juez(t,[15,9.5,2,-500,8],'Regla completa: solo pasa el 9.')]];
+['Nivel 2: ahora sos el juez','Vas a escribir la primera condición. resultado es el número que respondió el programa. El símbolo < significa «es menor que». Entonces «el resultado es menor que 10» se escribe así: resultado < 10','tu condición',t=>juez(t,[15],'Tu juez ya frena el 15. Pero todavía deja pasar otras cosas.')],
+['Nivel 2: frená los decimales','El 9.5 es menor que 10, pero no es entero (tiene decimales). Hay que sumar una segunda condición:\n\n&& significa «y además».\nNumber.isInteger(resultado) pregunta «¿resultado es un número sin decimales?».\n\nEscribí las dos juntas: resultado < 10 && Number.isInteger(resultado)','tu condición',t=>juez(t,[15,9.5],'Sin decimales. Pero el 2 todavía pasa.')],
+['Nivel 2: completá la regla','Ahora frená el 2 vos. Agregá con && que el número siguiente, resultado + 1, ya no sea menor que 10.\n\nEl símbolo >= significa «es mayor o igual que», o sea «ya no es menor».\nEscribí tu regla anterior y agregale al final: && resultado + 1 >= 10','tu condición',t=>juez(t,[15,9.5,2,-500,8],'Regla completa: solo pasa el 9.')]];
 let paso=0;
 function ponerPaso(){
   const [titulo,texto,hueco]=PASOS[paso];
@@ -196,6 +204,15 @@ function mostrar(estrategia){
   $('lista').append(d);
   boton(d.id,'Ver regla',()=>{if(!datos)return;$('tarea').value=t;mostrar(e);$('explorar').scrollIntoView()});
 });
+const PORQUE={
+89:'Falta una condición: pide «menor que N», pero no «el más cercano».',
+91:'Confusión de tipo: en Python 0 == False es verdadero, así que un 0 pasa como si fuera False.',
+633:'Pide muy poco: con dos o más números, acepta cualquier resultado que no sea negativo. Una suma de 0 o de 77 pasa igual que la correcta, 47.',
+79:'Confusión de tipo: un 0 pasa como False porque la regla compara con ==.',
+454:'La propia regla permite None cuando no hay coincidencia, en lugar de exigir False.',
+392:'Pide muy poco: solo que el resultado sea al menos n. Con n = 60 el correcto es 106, pero 60 o 157 también pasan.',
+84:'Pide muy poco: fuera de n = 1 y 2, acepta cualquier entero positivo.'};
+for(const [k,texto] of Object.entries(PORQUE)){const q=document.createElement('div');q.textContent=texto;$('e'+k).firstChild.append(q)}
 const leer=r=>fetch('https://raw.githubusercontent.com/Neverland-atelier/Miraxiom/main/'+r).then(x=>{if(!x.ok)throw 0;return x.json()});
 Promise.all([leer('data/funciones.json'),leer('results/specs.json'),leer('results/evaluacion.json')]).then(d=>{
   datos=d;$('tarea').textContent='';
