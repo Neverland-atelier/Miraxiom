@@ -43,16 +43,40 @@ label{display:block;padding:7px 0;cursor:pointer}input[type=checkbox]{accent-col
 select{width:100%;padding:12px;background:var(--duna);color:var(--arena);border:1px solid var(--niebla);border-radius:8px;font:inherit}
 details{border-bottom:1px solid #ffffff22;padding:14px 0}summary{cursor:pointer;font-weight:600}
 pre{background:#05060f;padding:16px;border-radius:8px;overflow-x:auto;font-size:.82rem;line-height:1.5;margin-top:12px}
+nav{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;padding:12px;background:var(--noche);font-size:.95rem}
+nav a{text-decoration:none}h2{scroll-margin-top:70px}section p,section pre{margin-top:12px}
 </style>
 </head>
 <body>
 <main>
+<nav><a href="#idea">La idea</a><a href="#jugar">Jugar</a><a href="#datos">Resultados</a><a href="#lab-titulo">Laboratorio</a><a href="#explorar">Explorar</a></nav>
 <header>
   <h1>MIRAXIOM</h1>
   <h1 class="reflejo" aria-hidden="true">MIRAXIOM</h1>
   <p style="margin:30px auto 0">Una IA puede escribir una regla que aprueba la respuesta equivocada. Probalo.</p>
 </header>
 
+<section id="idea">
+<h2>1. ¿Qué es una regla?</h2>
+<p>Es un juez automático. Recibe lo que entró al programa y lo que salió, y responde solo una cosa: <strong>aprobado</strong> o <strong>rechazado</strong>. Sirve para revisar código sin leerlo, por ejemplo el que escribe una IA.</p>
+
+<h2>2. ¿Qué es una regla débil?</h2>
+<p>Es un juez que pide muy poco. Todo lo que pide es cierto, pero no alcanza.</p>
+<p>Para "el mayor entero menor que 10", la regla débil pide:</p>
+<pre>resultado &lt; 10</pre>
+<p>El 9 la cumple. También el 2 y el -500, que están mal.</p>
+
+<h2>3. ¿Cómo se completa?</h2>
+<p>Preguntando qué respuesta mala todavía pasa, y agregando la condición que la frena. El 2 pasa porque nadie pidió que fuera el más cercano. Entonces falta decir que no quede ningún entero entre el resultado y 10:</p>
+<pre>resultado &lt; 10        # es menor
+resultado + 1 &gt;= 10   # y el siguiente ya no lo es</pre>
+<p>Con enteros, solo el 9 cumple las dos. Fijate que la regla <strong>describe</strong> la respuesta sin calcular <code>10 - 1</code>.</p>
+
+<h2>4. ¿Por qué pasa?</h2>
+<p>Porque es fácil escribir lo primero que se nos ocurre ("menor", "ordenado") y olvidar lo que damos por obvio ("el más cercano", "sin perder elementos"). La IA puede tropezar igual. Y si solo probamos la respuesta correcta, la regla débil y la completa <strong>se ven idénticas</strong>: las dos la aprueban. La diferencia aparece al probar respuestas malas. Eso hace el sabotaje.</p>
+</section>
+
+<h2 id="jugar">5. Comprobalo</h2>
 <section class="juego">
   <p>Problema: <strong>encontrar el mayor número entero menor que 10.</strong><br>Mové el control y respondé como un programa saboteado.</p>
   <input type="range" id="r" min="-20" max="15" value="2" aria-label="Respuesta del programa">
@@ -64,7 +88,7 @@ pre{background:#05060f;padding:16px;border-radius:8px;overflow-x:auto;font-size:
   <p id="mensaje" class="apagado"></p>
 </section>
 
-<h2>Qué medimos</h2>
+<h2 id="datos">Qué medimos</h2>
 <p>Tomamos 50 funciones de MBPP y pedimos a Gemini 3.5 Flash-Lite una regla para cada una, de tres formas. Después saboteamos el código y contamos cuántos sabotajes atrapaba cada regla.</p>
 <table>
   <tr><th>Cómo se pidió</th><th>Aceptan el código correcto</th><th>Sabotajes detectados</th></tr>
@@ -81,14 +105,14 @@ pre{background:#05060f;padding:16px;border-radius:8px;overflow-x:auto;font-size:
 <p>Reglas que aceptaron el código correcto y también algún sabotaje. Cada punto rosa es uno que se escapó.</p>
 <div id="espejismos"></div>
 
-<h2>Laboratorio: armá tu propia regla</h2>
-<p>Un programa debe ordenar una lista. Marcá lo que tu regla exige y mirá qué sabotajes sobreviven.</p>
+<h2 id="lab-titulo">Laboratorio: armá tu propia regla</h2>
+<p>Ahora el juez revisa un programa que ordena listas. Cada casilla es una condición. Un <strong>sabotaje</strong> es una versión rota a propósito: si tu regla la aprueba, sobrevive. Marcá de a una y mirá cuál frena cada condición.</p>
 <div id="exige"></div>
 <div id="lab" aria-live="polite"></div>
 <p class="grande" style="font-size:1.6rem" id="puntaje"></p>
 
-<h2>Explorador de las 150 reglas</h2>
-<p>Elegí un problema y leé lo que escribió la IA. Los enunciados están en inglés, como en MBPP.</p>
+<h2 id="explorar">Explorador de las 150 reglas</h2>
+<p>Elegí un problema y leé lo que escribió la IA. Los enunciados están en inglés, como en MBPP. Tocá un título para abrirlo. <strong>Directo:</strong> se pidió la regla sin más. <strong>Guiado:</strong> se pidió analizar antes los casos límite. <strong>Propiedades:</strong> se prohibió recalcular la respuesta.</p>
 <select id="tarea" aria-label="Problema"><option>Cargando…</option></select>
 <div id="detalle"></div>
 
