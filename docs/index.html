@@ -39,6 +39,10 @@ th,td{padding:12px 6px;border-bottom:1px solid #ffffff22;text-align:left;vertica
 a{color:var(--cian)}
 footer{margin-top:90px}
 @media(max-width:560px){.veredictos{grid-template-columns:1fr}body{font-size:16px}th,td{font-size:.85rem}}
+label{display:block;padding:7px 0;cursor:pointer}input[type=checkbox]{accent-color:var(--rosa);width:18px;height:18px;margin-right:10px}
+select{width:100%;padding:12px;background:var(--duna);color:var(--arena);border:1px solid var(--niebla);border-radius:8px;font:inherit}
+details{border-bottom:1px solid #ffffff22;padding:14px 0}summary{cursor:pointer;font-weight:600}
+pre{background:#05060f;padding:16px;border-radius:8px;overflow-x:auto;font-size:.82rem;line-height:1.5;margin-top:12px}
 </style>
 </head>
 <body>
@@ -77,6 +81,17 @@ footer{margin-top:90px}
 <p>Reglas que aceptaron el código correcto y también algún sabotaje. Cada punto rosa es uno que se escapó.</p>
 <div id="espejismos"></div>
 
+<h2>Laboratorio: armá tu propia regla</h2>
+<p>Un programa debe ordenar una lista. Marcá lo que tu regla exige y mirá qué sabotajes sobreviven.</p>
+<div id="exige"></div>
+<div id="lab" aria-live="polite"></div>
+<p class="grande" style="font-size:1.6rem" id="puntaje"></p>
+
+<h2>Explorador de las 150 reglas</h2>
+<p>Elegí un problema y leé lo que escribió la IA. Los enunciados están en inglés, como en MBPP.</p>
+<select id="tarea" aria-label="Problema"><option>Cargando…</option></select>
+<div id="detalle"></div>
+
 <h2>Lo que todavía no sabemos</h2>
 <p>Las reglas se probaron con pocos ejemplos, sin demostraciones formales. Usamos un solo modelo, que pudo haber visto MBPP al entrenarse. Los siete espejismos aún no se revisaron a mano.</p>
 
@@ -100,6 +115,51 @@ r.addEventListener('input',jugar);jugar();
   document.getElementById('espejismos').insertAdjacentHTML('beforeend',
     `<div class="fila"><span>Tarea ${t}, ${e}</span><span aria-hidden="true">${puntos}</span><span class="apagado">escapan ${x} de ${n}</span></div>`);
 });
+</script>
+<script>
+const REGLAS={'Está ordenado':(a,r)=>r.every((v,i)=>!i||r[i-1]<=v),
+'Tiene el mismo largo':(a,r)=>a.length===r.length,
+'Solo usa elementos de la lista':(a,r)=>r.every(v=>a.includes(v)),
+'Cada elemento aparece las mismas veces':(a,r)=>a.every(v=>a.filter(x=>x===v).length===r.filter(x=>x===v).length)};
+const orden=a=>[...a].sort((x,y)=>x-y);
+const SABOTAJES={'Devolver una lista vacía':a=>[],'Perder el último':a=>orden(a).slice(0,-1),
+'Borrar duplicados':a=>orden([...new Set(a)]),'Invertir el orden':a=>orden(a).reverse(),
+'Repetir el menor':a=>a.map(()=>Math.min(...a)),'No ordenar nada':a=>[...a]};
+const CASOS=[[3,1,3,2],[5,4],[2,2,9,1],[7,-1,0]];
+function probar(){
+  const activas=[...document.querySelectorAll('#exige input:checked')].map(c=>REGLAS[c.value]);
+  const lab=document.getElementById('lab');lab.textContent='';let cazados=0;
+  for(const [nombre,f] of Object.entries(SABOTAJES)){
+    const cae=CASOS.some(a=>activas.some(regla=>!regla(a,f(a))));cazados+=cae;
+    const d=document.createElement('div');d.className='fila';
+    d.innerHTML=`<span>${nombre}</span><span style="color:var(--${cae?'cian':'rosa'})">${cae?'Detectado':'Sobrevive'}</span><span class="apagado">[3,1,3,2] da [${f(CASOS[0])}]</span>`;
+    lab.append(d);
+  }
+  const total=Object.keys(SABOTAJES).length;
+  document.getElementById('puntaje').textContent=cazados===total?'Sin espejismos en estos casos: atrapaste los '+total:'Atrapaste '+cazados+' de '+total;
+}
+for(const n of Object.keys(REGLAS))document.getElementById('exige').insertAdjacentHTML('beforeend',`<label><input type="checkbox" value="${n}">${n}</label>`);
+document.getElementById('exige').addEventListener('change',probar);probar();
+
+const BASE='https://raw.githubusercontent.com/Neverland-atelier/Miraxiom/main/';
+const leer=ruta=>fetch(BASE+ruta).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const el=(tipo,texto)=>{const e=document.createElement(tipo);e.textContent=texto;return e};
+Promise.all([leer('data/funciones.json'),leer('results/specs.json'),leer('results/evaluacion.json')]).then(([fs,specs,filas])=>{
+  const sel=document.getElementById('tarea'),det=document.getElementById('detalle');sel.textContent='';
+  fs.forEach((f,i)=>{const o=el('option',f.task_id+': '+f.prompt);o.value=i;sel.append(o)});
+  const ver=()=>{
+    const f=fs[sel.value];det.textContent='';
+    const bloque=(titulo,codigo)=>{const d=document.createElement('details');d.append(el('summary',titulo),el('pre',codigo));det.append(d)};
+    bloque('Código original',f.code);
+    for(const [clave,codigo] of Object.entries(specs)){
+      const [t,e]=clave.split('|');if(t!=f.task_id)continue;
+      const v=filas.find(x=>x.tarea===t&&x.estrategia===e);
+      const estado=!v?'sin evaluar':!v.valida?'rechaza el código correcto':'atrapa '+v.detectados+' de '+v.mutantes+' sabotajes';
+      bloque('Regla '+e+': '+estado,codigo);
+    }
+  };
+  sel.addEventListener('change',ver);ver();
+}).catch(()=>{document.getElementById('detalle').textContent='No se pudieron cargar los datos. Recargá la página.'});
 </script>
 </body>
 </html>
