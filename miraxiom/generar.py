@@ -20,6 +20,9 @@ No llames a `{nombre}`. Poné los import necesarios. Respondé solo con código 
 
 PROMPTS = {
     "directo": BASE,
+    "propiedades": BASE + "\nPROHIBIDO recalcular la respuesta o reimplementar el algoritmo. "
+                   "Verificá solo propiedades que una respuesta correcta debe cumplir "
+                   "(tipo, rango, longitud, orden, relación con las entradas).",
     "guiado": "Antes de escribir, analizá precondiciones, postcondiciones e invariantes, "
               "incluidos los casos límite. Reflejá ese análisis como comentarios.\n\n" + BASE,
 }

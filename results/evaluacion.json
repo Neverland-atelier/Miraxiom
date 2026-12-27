@@ -1,0 +1,1202 @@
+[
+  {
+    "tarea": "796",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 5,
+    "mutantes": 5
+  },
+  {
+    "tarea": "796",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 5,
+    "mutantes": 5
+  },
+  {
+    "tarea": "796",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 5,
+    "mutantes": 5
+  },
+  {
+    "tarea": "271",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 14,
+    "mutantes": 14
+  },
+  {
+    "tarea": "271",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 14,
+    "mutantes": 14
+  },
+  {
+    "tarea": "271",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 14,
+    "mutantes": 14
+  },
+  {
+    "tarea": "468",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 11
+  },
+  {
+    "tarea": "468",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 11
+  },
+  {
+    "tarea": "468",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 11
+  },
+  {
+    "tarea": "139",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 6
+  },
+  {
+    "tarea": "139",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 6
+  },
+  {
+    "tarea": "139",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 6
+  },
+  {
+    "tarea": "770",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 15
+  },
+  {
+    "tarea": "770",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 15,
+    "mutantes": 15
+  },
+  {
+    "tarea": "770",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 15
+  },
+  {
+    "tarea": "17",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 5,
+    "mutantes": 5
+  },
+  {
+    "tarea": "17",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 5,
+    "mutantes": 5
+  },
+  {
+    "tarea": "17",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 5,
+    "mutantes": 5
+  },
+  {
+    "tarea": "602",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 6,
+    "mutantes": 6
+  },
+  {
+    "tarea": "602",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 6,
+    "mutantes": 6
+  },
+  {
+    "tarea": "602",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 6,
+    "mutantes": 6
+  },
+  {
+    "tarea": "726",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 5,
+    "mutantes": 5
+  },
+  {
+    "tarea": "726",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 5,
+    "mutantes": 5
+  },
+  {
+    "tarea": "726",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 5,
+    "mutantes": 5
+  },
+  {
+    "tarea": "101",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 5
+  },
+  {
+    "tarea": "101",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 5
+  },
+  {
+    "tarea": "101",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 5
+  },
+  {
+    "tarea": "266",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 6,
+    "mutantes": 6
+  },
+  {
+    "tarea": "266",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 6,
+    "mutantes": 6
+  },
+  {
+    "tarea": "266",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 6,
+    "mutantes": 6
+  },
+  {
+    "tarea": "71",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 10,
+    "mutantes": 10
+  },
+  {
+    "tarea": "71",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 10,
+    "mutantes": 10
+  },
+  {
+    "tarea": "71",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 10,
+    "mutantes": 10
+  },
+  {
+    "tarea": "89",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 5,
+    "mutantes": 5
+  },
+  {
+    "tarea": "89",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 5,
+    "mutantes": 5
+  },
+  {
+    "tarea": "89",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 3,
+    "mutantes": 5
+  },
+  {
+    "tarea": "777",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 11
+  },
+  {
+    "tarea": "777",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 11
+  },
+  {
+    "tarea": "777",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 11
+  },
+  {
+    "tarea": "586",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 3,
+    "mutantes": 3
+  },
+  {
+    "tarea": "586",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 3,
+    "mutantes": 3
+  },
+  {
+    "tarea": "586",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 3,
+    "mutantes": 3
+  },
+  {
+    "tarea": "142",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 5,
+    "mutantes": 5
+  },
+  {
+    "tarea": "142",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 5,
+    "mutantes": 5
+  },
+  {
+    "tarea": "142",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 5,
+    "mutantes": 5
+  },
+  {
+    "tarea": "388",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 8,
+    "mutantes": 8
+  },
+  {
+    "tarea": "388",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 8,
+    "mutantes": 8
+  },
+  {
+    "tarea": "388",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 8,
+    "mutantes": 8
+  },
+  {
+    "tarea": "801",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 11,
+    "mutantes": 11
+  },
+  {
+    "tarea": "801",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 11,
+    "mutantes": 11
+  },
+  {
+    "tarea": "801",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 11,
+    "mutantes": 11
+  },
+  {
+    "tarea": "286",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 9,
+    "mutantes": 9
+  },
+  {
+    "tarea": "286",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 9,
+    "mutantes": 9
+  },
+  {
+    "tarea": "286",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 9,
+    "mutantes": 9
+  },
+  {
+    "tarea": "253",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 7,
+    "mutantes": 7
+  },
+  {
+    "tarea": "253",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 7,
+    "mutantes": 7
+  },
+  {
+    "tarea": "253",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 7,
+    "mutantes": 7
+  },
+  {
+    "tarea": "599",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 8,
+    "mutantes": 8
+  },
+  {
+    "tarea": "599",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 8,
+    "mutantes": 8
+  },
+  {
+    "tarea": "599",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 8,
+    "mutantes": 8
+  },
+  {
+    "tarea": "555",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 10,
+    "mutantes": 10
+  },
+  {
+    "tarea": "555",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 10,
+    "mutantes": 10
+  },
+  {
+    "tarea": "555",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 10,
+    "mutantes": 10
+  },
+  {
+    "tarea": "460",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 4,
+    "mutantes": 4
+  },
+  {
+    "tarea": "460",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 4,
+    "mutantes": 4
+  },
+  {
+    "tarea": "460",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 4,
+    "mutantes": 4
+  },
+  {
+    "tarea": "287",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 14,
+    "mutantes": 14
+  },
+  {
+    "tarea": "287",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 14,
+    "mutantes": 14
+  },
+  {
+    "tarea": "287",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 14,
+    "mutantes": 14
+  },
+  {
+    "tarea": "244",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 6,
+    "mutantes": 6
+  },
+  {
+    "tarea": "244",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 6,
+    "mutantes": 6
+  },
+  {
+    "tarea": "244",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 6,
+    "mutantes": 6
+  },
+  {
+    "tarea": "422",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 10,
+    "mutantes": 10
+  },
+  {
+    "tarea": "422",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 10,
+    "mutantes": 10
+  },
+  {
+    "tarea": "422",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 10,
+    "mutantes": 10
+  },
+  {
+    "tarea": "733",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 10,
+    "mutantes": 10
+  },
+  {
+    "tarea": "733",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 10,
+    "mutantes": 10
+  },
+  {
+    "tarea": "733",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 10,
+    "mutantes": 10
+  },
+  {
+    "tarea": "453",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 28,
+    "mutantes": 28
+  },
+  {
+    "tarea": "453",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 28,
+    "mutantes": 28
+  },
+  {
+    "tarea": "453",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 28,
+    "mutantes": 28
+  },
+  {
+    "tarea": "279",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 9,
+    "mutantes": 9
+  },
+  {
+    "tarea": "279",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 9,
+    "mutantes": 9
+  },
+  {
+    "tarea": "279",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 9,
+    "mutantes": 9
+  },
+  {
+    "tarea": "282",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 4
+  },
+  {
+    "tarea": "282",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 4
+  },
+  {
+    "tarea": "282",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 4
+  },
+  {
+    "tarea": "556",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 13
+  },
+  {
+    "tarea": "556",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 13,
+    "mutantes": 13
+  },
+  {
+    "tarea": "556",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 13
+  },
+  {
+    "tarea": "226",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 7,
+    "mutantes": 7
+  },
+  {
+    "tarea": "226",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 7,
+    "mutantes": 7
+  },
+  {
+    "tarea": "226",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 7,
+    "mutantes": 7
+  },
+  {
+    "tarea": "758",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 4,
+    "mutantes": 4
+  },
+  {
+    "tarea": "758",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 4,
+    "mutantes": 4
+  },
+  {
+    "tarea": "758",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 4,
+    "mutantes": 4
+  },
+  {
+    "tarea": "284",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 4,
+    "mutantes": 4
+  },
+  {
+    "tarea": "284",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 4,
+    "mutantes": 4
+  },
+  {
+    "tarea": "284",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 4,
+    "mutantes": 4
+  },
+  {
+    "tarea": "627",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 16
+  },
+  {
+    "tarea": "627",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 16
+  },
+  {
+    "tarea": "627",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 16
+  },
+  {
+    "tarea": "85",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 7,
+    "mutantes": 7
+  },
+  {
+    "tarea": "85",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 7,
+    "mutantes": 7
+  },
+  {
+    "tarea": "85",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 7,
+    "mutantes": 7
+  },
+  {
+    "tarea": "91",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 7
+  },
+  {
+    "tarea": "91",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 6,
+    "mutantes": 7
+  },
+  {
+    "tarea": "91",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 7
+  },
+  {
+    "tarea": "301",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 8
+  },
+  {
+    "tarea": "301",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 8,
+    "mutantes": 8
+  },
+  {
+    "tarea": "301",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 8
+  },
+  {
+    "tarea": "632",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 7,
+    "mutantes": 7
+  },
+  {
+    "tarea": "632",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 7,
+    "mutantes": 7
+  },
+  {
+    "tarea": "632",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 7
+  },
+  {
+    "tarea": "438",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 12
+  },
+  {
+    "tarea": "438",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 12
+  },
+  {
+    "tarea": "438",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 12
+  },
+  {
+    "tarea": "306",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 18
+  },
+  {
+    "tarea": "306",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 18
+  },
+  {
+    "tarea": "306",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 18
+  },
+  {
+    "tarea": "633",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 8
+  },
+  {
+    "tarea": "633",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 8
+  },
+  {
+    "tarea": "633",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 3,
+    "mutantes": 8
+  },
+  {
+    "tarea": "300",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 13
+  },
+  {
+    "tarea": "300",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 13
+  },
+  {
+    "tarea": "300",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 13
+  },
+  {
+    "tarea": "79",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 9,
+    "mutantes": 10
+  },
+  {
+    "tarea": "79",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 10,
+    "mutantes": 10
+  },
+  {
+    "tarea": "79",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 10,
+    "mutantes": 10
+  },
+  {
+    "tarea": "454",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 7
+  },
+  {
+    "tarea": "454",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 6,
+    "mutantes": 7
+  },
+  {
+    "tarea": "454",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 7
+  },
+  {
+    "tarea": "392",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 12
+  },
+  {
+    "tarea": "392",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 12,
+    "mutantes": 12
+  },
+  {
+    "tarea": "392",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 3,
+    "mutantes": 12
+  },
+  {
+    "tarea": "788",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 3,
+    "mutantes": 3
+  },
+  {
+    "tarea": "788",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 3,
+    "mutantes": 3
+  },
+  {
+    "tarea": "788",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 3,
+    "mutantes": 3
+  },
+  {
+    "tarea": "610",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 5
+  },
+  {
+    "tarea": "610",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 5
+  },
+  {
+    "tarea": "610",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": false,
+    "detectados": 0,
+    "mutantes": 5
+  },
+  {
+    "tarea": "127",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 10,
+    "mutantes": 10
+  },
+  {
+    "tarea": "127",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 10,
+    "mutantes": 10
+  },
+  {
+    "tarea": "127",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 10,
+    "mutantes": 10
+  },
+  {
+    "tarea": "583",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 9,
+    "mutantes": 9
+  },
+  {
+    "tarea": "583",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 9,
+    "mutantes": 9
+  },
+  {
+    "tarea": "583",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 9,
+    "mutantes": 9
+  },
+  {
+    "tarea": "84",
+    "estrategia": "directo",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 13,
+    "mutantes": 13
+  },
+  {
+    "tarea": "84",
+    "estrategia": "guiado",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 13,
+    "mutantes": 13
+  },
+  {
+    "tarea": "84",
+    "estrategia": "propiedades",
+    "modelo": "gemini-3.5-flash-lite",
+    "valida": true,
+    "detectados": 10,
+    "mutantes": 13
+  }
+]
