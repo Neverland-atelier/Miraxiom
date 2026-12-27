@@ -60,9 +60,11 @@ Comparamos dos formas de pedir la regla: **directa** y **guiada** (precondicione
 ## 03 · Hoja de ruta
 
 - [x] Demo del problema
-- [ ] Selección del dataset
+- [x] Selección del dataset
 - [x] Generador de sabotajes
 - [ ] Experimentos con modelos
 - [ ] Resultados y gráficos
 
 <sub>La demo es un ejemplo ilustrativo. Todavía no hay resultados experimentales.</sub>
+
+**Datos:** subconjunto de [MBPP](https://github.com/google-research/google-research/tree/master/mbpp) (Google Research, CC BY 4.0).

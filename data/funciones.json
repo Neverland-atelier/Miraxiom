@@ -1,0 +1,561 @@
+[
+  {
+    "task_id": 796,
+    "prompt": "Write function to find the sum of all items in the given dictionary.",
+    "code": "def return_sum(dict):\n  sum = 0\n  for i in dict.values():\n    sum = sum + i\n  return sum",
+    "test_imports": [],
+    "test_list": [
+      "assert return_sum({'a': 100, 'b':200, 'c':300}) == 600",
+      "assert return_sum({'a': 25, 'b':18, 'c':45}) == 88",
+      "assert return_sum({'a': 36, 'b':39, 'c':49}) == 124"
+    ]
+  },
+  {
+    "task_id": 271,
+    "prompt": "Write a python function that takes in an integer n and finds the sum of the first n even natural numbers that are raised to the fifth power.",
+    "code": "def even_Power_Sum(n): \n    sum = 0; \n    for i in range(1,n+1): \n        j = 2*i; \n        sum = sum + (j*j*j*j*j); \n    return sum; ",
+    "test_imports": [],
+    "test_list": [
+      "assert even_Power_Sum(2) == 1056",
+      "assert even_Power_Sum(3) == 8832",
+      "assert even_Power_Sum(1) == 32"
+    ]
+  },
+  {
+    "task_id": 468,
+    "prompt": "Write a function to find the maximum product formed by multiplying numbers of an increasing subsequence of that array.",
+    "code": "def max_product(arr):   \n  n = len(arr)\n  mpis = arr[:]\n  for i in range(n): \n    current_prod = arr[i]\n    j = i + 1\n    while j < n:\n      if arr[j-1] > arr[j]: \n        break\n      current_prod *= arr[j]\n      if current_prod > mpis[j]:\n        mpis[j] = current_prod \n      j = j + 1\n  return max(mpis)",
+    "test_imports": [],
+    "test_list": [
+      "assert max_product([3, 100, 4, 5, 150, 6]) == 3000",
+      "assert max_product([4, 42, 55, 68, 80]) == 50265600",
+      "assert max_product([10, 22, 9, 33, 21, 50, 41, 60]) == 2460"
+    ]
+  },
+  {
+    "task_id": 139,
+    "prompt": "Write a function to find the circumference of a circle.",
+    "code": "def circle_circumference(r):\n  perimeter=2*3.1415*r\n  return perimeter",
+    "test_imports": [
+      "import math"
+    ],
+    "test_list": [
+      "assert math.isclose(circle_circumference(10), 62.830000000000005, rel_tol=0.001)",
+      "assert math.isclose(circle_circumference(5), 31.415000000000003, rel_tol=0.001)",
+      "assert math.isclose(circle_circumference(4), 25.132, rel_tol=0.001)"
+    ]
+  },
+  {
+    "task_id": 770,
+    "prompt": "Write a python function to find the sum of fourth power of first n odd natural numbers.",
+    "code": "def odd_num_sum(n) : \n    j = 0\n    sm = 0\n    for i in range(1,n + 1) : \n        j = (2*i-1) \n        sm = sm + (j*j*j*j)   \n    return sm ",
+    "test_imports": [],
+    "test_list": [
+      "assert odd_num_sum(2) == 82",
+      "assert odd_num_sum(3) == 707",
+      "assert odd_num_sum(4) == 3108"
+    ]
+  },
+  {
+    "task_id": 17,
+    "prompt": "Write a function that returns the perimeter of a square given its side length as input.",
+    "code": "def square_perimeter(a):\n  perimeter=4*a\n  return perimeter",
+    "test_imports": [],
+    "test_list": [
+      "assert square_perimeter(10)==40",
+      "assert square_perimeter(5)==20",
+      "assert square_perimeter(4)==16"
+    ]
+  },
+  {
+    "task_id": 602,
+    "prompt": "Write a python function to find the first repeated character in a given string.",
+    "code": "def first_repeated_char(str1):\n  for index,c in enumerate(str1):\n    if str1[:index+1].count(c) > 1:\n      return c",
+    "test_imports": [],
+    "test_list": [
+      "assert first_repeated_char(\"abcabc\") == \"a\"",
+      "assert first_repeated_char(\"abc\") == None",
+      "assert first_repeated_char(\"123123\") == \"1\""
+    ]
+  },
+  {
+    "task_id": 726,
+    "prompt": "Write a function that takes as input a tuple of numbers (t_1,...,t_{N+1}) and returns a tuple of length N where the i-th element of the tuple is equal to t_i * t_{i+1}.",
+    "code": "def multiply_elements(test_tup):\n  res = tuple(i * j for i, j in zip(test_tup, test_tup[1:]))\n  return (res) ",
+    "test_imports": [],
+    "test_list": [
+      "assert multiply_elements((1, 5, 7, 8, 10)) == (5, 35, 56, 80)",
+      "assert multiply_elements((2, 4, 5, 6, 7)) == (8, 20, 30, 42)",
+      "assert multiply_elements((12, 13, 14, 9, 15)) == (156, 182, 126, 135)",
+      "assert multiply_elements((12,)) == ()"
+    ]
+  },
+  {
+    "task_id": 101,
+    "prompt": "Write a function to find the kth element in the given array using 1-based indexing.",
+    "code": "def kth_element(arr, k):\n  n = len(arr)\n  for i in range(n):\n    for j in range(0, n-i-1):\n      if arr[j] > arr[j+1]:\n        arr[j], arr[j+1] == arr[j+1], arr[j]\n  return arr[k-1]",
+    "test_imports": [],
+    "test_list": [
+      "assert kth_element([12,3,5,7,19], 2) == 3",
+      "assert kth_element([17,24,8,23], 3) == 8",
+      "assert kth_element([16,21,25,36,4], 4) == 36"
+    ]
+  },
+  {
+    "task_id": 266,
+    "prompt": "Write a function to find the lateral surface area of a cube given its side length.",
+    "code": "def lateralsurface_cube(l):\n  LSA = 4 * (l * l)\n  return LSA",
+    "test_imports": [],
+    "test_list": [
+      "assert lateralsurface_cube(5)==100",
+      "assert lateralsurface_cube(9)==324",
+      "assert lateralsurface_cube(10)==400"
+    ]
+  },
+  {
+    "task_id": 71,
+    "prompt": "Write a function to sort a list of elements.",
+    "code": "def comb_sort(nums):\n    shrink_fact = 1.3\n    gaps = len(nums)\n    swapped = True\n    i = 0\n    while gaps > 1 or swapped:\n        gaps = int(float(gaps) / shrink_fact)\n        swapped = False\n        i = 0\n        while gaps + i < len(nums):\n            if nums[i] > nums[i+gaps]:\n                nums[i], nums[i+gaps] = nums[i+gaps], nums[i]\n                swapped = True\n            i += 1\n    return nums",
+    "test_imports": [],
+    "test_list": [
+      "assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]",
+      "assert comb_sort([41, 32, 15, 19, 22]) == [15, 19, 22, 32, 41]",
+      "assert comb_sort([99, 15, 13, 47]) == [13, 15, 47, 99]"
+    ]
+  },
+  {
+    "task_id": 89,
+    "prompt": "Write a function to find the closest smaller number than n.",
+    "code": "def closest_num(N):\n  return (N - 1)",
+    "test_imports": [],
+    "test_list": [
+      "assert closest_num(11) == 10",
+      "assert closest_num(7) == 6",
+      "assert closest_num(12) == 11"
+    ]
+  },
+  {
+    "task_id": 777,
+    "prompt": "Write a python function to find the sum of non-repeated elements in a given list.",
+    "code": "def find_sum(arr): \n    arr.sort() \n    sum = arr[0] \n    for i in range(len(arr)-1): \n        if (arr[i] != arr[i+1]): \n            sum = sum + arr[i+1]   \n    return sum",
+    "test_imports": [],
+    "test_list": [
+      "assert find_sum([1,2,3,1,1,4,5,6]) == 21",
+      "assert find_sum([1,10,9,4,2,10,10,45,4]) == 71",
+      "assert find_sum([12,10,9,45,2,10,10,45,10]) == 78"
+    ]
+  },
+  {
+    "task_id": 586,
+    "prompt": "Write a python function to split a list at the nth eelment and add the first part to the end.",
+    "code": "def split_Arr(l, n):\n  return l[n:] + l[:n]",
+    "test_imports": [],
+    "test_list": [
+      "assert split_Arr([12,10,5,6,52,36],2) == [5,6,52,36,12,10]",
+      "assert split_Arr([1,2,3,4],1) == [2,3,4,1]",
+      "assert split_Arr([0,1,2,3,4,5,6,7],3) == [3,4,5,6,7,0,1,2]"
+    ]
+  },
+  {
+    "task_id": 142,
+    "prompt": "Write a function to count number items that are identical in the same position of three given lists.",
+    "code": "def count_samepair(list1,list2,list3):\n    result = sum(m == n == o for m, n, o in zip(list1,list2,list3))\n    return result",
+    "test_imports": [],
+    "test_list": [
+      "assert count_samepair([1,2,3,4,5,6,7,8],[2,2,3,1,2,6,7,9],[2,1,3,1,2,6,7,9])==3",
+      "assert count_samepair([1,2,3,4,5,6,7,8],[2,2,3,1,2,6,7,8],[2,1,3,1,2,6,7,8])==4",
+      "assert count_samepair([1,2,3,4,2,6,7,8],[2,2,3,1,2,6,7,8],[2,1,3,1,2,6,7,8])==5"
+    ]
+  },
+  {
+    "task_id": 388,
+    "prompt": "Write a python function to find the highest power of 2 that is less than or equal to n.",
+    "code": "def highest_Power_of_2(n): \n    res = 0 \n    for i in range(n, 0, -1): \n        if ((i & (i - 1)) == 0): \n            res = i \n            break \n    return res ",
+    "test_imports": [],
+    "test_list": [
+      "assert highest_Power_of_2(10) == 8",
+      "assert highest_Power_of_2(19) == 16",
+      "assert highest_Power_of_2(32) == 32"
+    ]
+  },
+  {
+    "task_id": 801,
+    "prompt": "Write a python function to count the number of equal numbers from three given integers.",
+    "code": "def test_three_equal(x,y,z):\n  result = set([x,y,z])\n  if len(result)==3:\n    return 0\n  else:\n    return 4-len(result)",
+    "test_imports": [],
+    "test_list": [
+      "assert test_three_equal(1,1,1) == 3",
+      "assert test_three_equal(-1,-2,-3) == 0",
+      "assert test_three_equal(1,2,2) == 2"
+    ]
+  },
+  {
+    "task_id": 286,
+    "prompt": "Write a function to find the largest sum of a contiguous array in the modified array which is formed by repeating the given array k times.",
+    "code": "def max_sub_array_sum_repeated(a, n, k): \n\tmax_so_far = -2147483648\n\tmax_ending_here = 0\n\tfor i in range(n*k): \n\t\tmax_ending_here = max_ending_here + a[i%n] \n\t\tif (max_so_far < max_ending_here): \n\t\t\tmax_so_far = max_ending_here \n\t\tif (max_ending_here < 0): \n\t\t\tmax_ending_here = 0\n\treturn max_so_far",
+    "test_imports": [],
+    "test_list": [
+      "assert max_sub_array_sum_repeated([10, 20, -30, -1], 4, 3) == 30",
+      "assert max_sub_array_sum_repeated([-1, 10, 20], 3, 2) == 59",
+      "assert max_sub_array_sum_repeated([-1, -2, -3], 3, 3) == -1"
+    ]
+  },
+  {
+    "task_id": 253,
+    "prompt": "Write a python function that returns the number of integer elements in a given list.",
+    "code": "def count_integer(list1):\n    ctr = 0\n    for i in list1:\n        if isinstance(i, int):\n            ctr = ctr + 1\n    return ctr",
+    "test_imports": [],
+    "test_list": [
+      "assert count_integer([1,2,'abc',1.2]) == 2",
+      "assert count_integer([1,2,3]) == 3",
+      "assert count_integer([1,1.2,4,5.1]) == 2"
+    ]
+  },
+  {
+    "task_id": 599,
+    "prompt": "Write a function to find sum and average of first n natural numbers.",
+    "code": "def sum_average(number):\n total = 0\n for value in range(1, number + 1):\n    total = total + value\n average = total / number\n return (total,average)",
+    "test_imports": [],
+    "test_list": [
+      "assert sum_average(10)==(55, 5.5)",
+      "assert sum_average(15)==(120, 8.0)",
+      "assert sum_average(20)==(210, 10.5)"
+    ]
+  },
+  {
+    "task_id": 555,
+    "prompt": "Write a python function to find the difference between the sum of cubes of the first n natural numbers and the sum of the first n natural numbers.",
+    "code": "def difference(n) :  \n    S = (n*(n + 1))//2;  \n    res = S*(S-1);  \n    return res;  ",
+    "test_imports": [],
+    "test_list": [
+      "assert difference(3) == 30",
+      "assert difference(5) == 210",
+      "assert difference(2) == 6"
+    ]
+  },
+  {
+    "task_id": 460,
+    "prompt": "Write a python function to get the first element of each sublist.",
+    "code": "def Extract(lst): \n    return [item[0] for item in lst] ",
+    "test_imports": [],
+    "test_list": [
+      "assert Extract([[1, 2], [3, 4, 5], [6, 7, 8, 9]]) == [1, 3, 6]",
+      "assert Extract([[1,2,3],[4, 5]]) == [1,4]",
+      "assert Extract([[9,8,1],[1,2]]) == [9,1]"
+    ]
+  },
+  {
+    "task_id": 287,
+    "prompt": "Write a python function takes in an integer n and returns the sum of squares of first n even natural numbers.",
+    "code": "def square_Sum(n):  \n    return int(2*n*(n+1)*(2*n+1)/3)",
+    "test_imports": [],
+    "test_list": [
+      "assert square_Sum(2) == 20",
+      "assert square_Sum(3) == 56",
+      "assert square_Sum(4) == 120"
+    ]
+  },
+  {
+    "task_id": 244,
+    "prompt": "Write a python function to find the next perfect square greater than a given number.",
+    "code": "import math  \ndef next_Perfect_Square(N): \n    nextN = math.floor(math.sqrt(N)) + 1\n    return nextN * nextN ",
+    "test_imports": [],
+    "test_list": [
+      "assert next_Perfect_Square(35) == 36",
+      "assert next_Perfect_Square(6) == 9",
+      "assert next_Perfect_Square(9) == 16"
+    ]
+  },
+  {
+    "task_id": 422,
+    "prompt": "Write a python function to find the average of cubes of first n natural numbers.",
+    "code": "def find_Average_Of_Cube(n):  \n    sum = 0\n    for i in range(1, n + 1): \n        sum += i * i * i  \n    return round(sum / n, 6) ",
+    "test_imports": [],
+    "test_list": [
+      "assert find_Average_Of_Cube(2) == 4.5",
+      "assert find_Average_Of_Cube(3) == 12",
+      "assert find_Average_Of_Cube(1) == 1"
+    ]
+  },
+  {
+    "task_id": 733,
+    "prompt": "Write a function to find the index of the first occurrence of a given number in a sorted array.",
+    "code": "def find_first_occurrence(A, x):\n    (left, right) = (0, len(A) - 1)\n    result = -1\n    while left <= right:\n        mid = (left + right) // 2\n        if x == A[mid]:\n            result = mid\n            right = mid - 1\n        elif x < A[mid]:\n            right = mid - 1\n        else:\n            left = mid + 1\n    return result",
+    "test_imports": [],
+    "test_list": [
+      "assert find_first_occurrence([2, 5, 5, 5, 6, 6, 8, 9, 9, 9], 5) == 1",
+      "assert find_first_occurrence([2, 3, 5, 5, 6, 6, 8, 9, 9, 9], 5) == 2",
+      "assert find_first_occurrence([2, 4, 1, 5, 6, 6, 8, 9, 9, 9], 6) == 4"
+    ]
+  },
+  {
+    "task_id": 453,
+    "prompt": "Write a python function to find the sum of even factors of a number.",
+    "code": "import math \ndef sumofFactors(n) : \n    if (n % 2 != 0) : \n        return 0\n    res = 1\n    for i in range(2, (int)(math.sqrt(n)) + 1) :    \n        count = 0\n        curr_sum = 1\n        curr_term = 1\n        while (n % i == 0) : \n            count= count + 1\n            n = n // i \n            if (i == 2 and count == 1) : \n                curr_sum = 0\n            curr_term = curr_term * i \n            curr_sum = curr_sum + curr_term \n        res = res * curr_sum  \n    if (n >= 2) : \n        res = res * (1 + n) \n    return res",
+    "test_imports": [],
+    "test_list": [
+      "assert sumofFactors(18) == 26",
+      "assert sumofFactors(30) == 48",
+      "assert sumofFactors(6) == 8"
+    ]
+  },
+  {
+    "task_id": 279,
+    "prompt": "Write a function to find the nth decagonal number.",
+    "code": "def is_num_decagonal(n): \n\treturn 4 * n * n - 3 * n ",
+    "test_imports": [],
+    "test_list": [
+      "assert is_num_decagonal(3) == 27",
+      "assert is_num_decagonal(7) == 175",
+      "assert is_num_decagonal(10) == 370"
+    ]
+  },
+  {
+    "task_id": 282,
+    "prompt": "Write a function to subtract two lists element-wise.",
+    "code": "def sub_list(nums1,nums2):\n  result = map(lambda x, y: x - y, nums1, nums2)\n  return list(result)",
+    "test_imports": [],
+    "test_list": [
+      "assert sub_list([1, 2, 3],[4,5,6])==[-3,-3,-3]",
+      "assert sub_list([1,2],[3,4])==[-2,-2]",
+      "assert sub_list([90,120],[50,70])==[40,50]"
+    ]
+  },
+  {
+    "task_id": 556,
+    "prompt": "Write a python function to count the number of pairs whose xor value is odd.",
+    "code": "def find_Odd_Pair(A,N) : \n    oddPair = 0\n    for i in range(0,N) :  \n        for j in range(i+1,N) :  \n            if ((A[i] ^ A[j]) % 2 != 0):  \n                oddPair+=1  \n    return oddPair  ",
+    "test_imports": [],
+    "test_list": [
+      "assert find_Odd_Pair([5,4,7,2,1],5) == 6",
+      "assert find_Odd_Pair([7,2,8,1,0,5,11],7) == 12",
+      "assert find_Odd_Pair([1,2,3],3) == 2"
+    ]
+  },
+  {
+    "task_id": 226,
+    "prompt": "Write a python function to remove the characters which have odd index values of a given string.",
+    "code": "def odd_values_string(str):\n  result = \"\" \n  for i in range(len(str)):\n    if i % 2 == 0:\n      result = result + str[i]\n  return result",
+    "test_imports": [],
+    "test_list": [
+      "assert odd_values_string('abcdef') == 'ace'",
+      "assert odd_values_string('python') == 'pto'",
+      "assert odd_values_string('data') == 'dt'",
+      "assert odd_values_string('lambs') == 'lms'"
+    ]
+  },
+  {
+    "task_id": 758,
+    "prompt": "Write a function to count lists within a list. The function should return a dictionary where every list is converted to a tuple and the value of such tuple is the number of its occurencies in the original list.",
+    "code": "def unique_sublists(list1):\n    result ={}\n    for l in  list1: \n        result.setdefault(tuple(l), list()).append(1) \n    for a, b in result.items(): \n        result[a] = sum(b)\n    return result",
+    "test_imports": [],
+    "test_list": [
+      "assert unique_sublists([[1, 3], [5, 7], [1, 3], [13, 15, 17], [5, 7], [9, 11]] )=={(1, 3): 2, (5, 7): 2, (13, 15, 17): 1, (9, 11): 1}",
+      "assert unique_sublists([['green', 'orange'], ['black'], ['green', 'orange'], ['white']])=={('green', 'orange'): 2, ('black',): 1, ('white',): 1}",
+      "assert unique_sublists([[10, 20, 30, 40], [60, 70, 50, 50], [90, 100, 200]])=={(10, 20, 30, 40): 1, (60, 70, 50, 50): 1, (90, 100, 200): 1}",
+      "assert unique_sublists([['john']])=={('john',): 1}"
+    ]
+  },
+  {
+    "task_id": 284,
+    "prompt": "Write a function that takes in a list and element and checks whether all items in the list are equal to the given element.",
+    "code": "def check_element(list,element):\n  check_element=all(v== element for v in list)\n  return check_element",
+    "test_imports": [],
+    "test_list": [
+      "assert check_element([\"green\", \"orange\", \"black\", \"white\"],'blue')==False",
+      "assert check_element([1,2,3,4],7)==False",
+      "assert check_element([\"green\", \"green\", \"green\", \"green\"],'green')==True"
+    ]
+  },
+  {
+    "task_id": 627,
+    "prompt": "Write a python function to find the smallest missing number from a sorted list of natural numbers.",
+    "code": "def find_First_Missing(array,start=0,end=None):\n    if end is None:\n      end = len(array) - 1   \n    if (start > end): \n        return end + 1\n    if (start != array[start]): \n        return start; \n    mid = int((start + end) / 2) \n    if (array[mid] == mid): \n        return find_First_Missing(array,mid+1,end) \n    return find_First_Missing(array,start,mid) ",
+    "test_imports": [],
+    "test_list": [
+      "assert find_First_Missing([0,1,2,3]) == 4",
+      "assert find_First_Missing([0,1,2,6,9]) == 3",
+      "assert find_First_Missing([2,3,5,8,9]) == 0"
+    ]
+  },
+  {
+    "task_id": 85,
+    "prompt": "Write a function to find the surface area of a sphere.",
+    "code": "import math\ndef surfacearea_sphere(r):\n  surfacearea=4*math.pi*r*r\n  return surfacearea",
+    "test_imports": [
+      "import math"
+    ],
+    "test_list": [
+      "assert math.isclose(surfacearea_sphere(10), 1256.6370614359173, rel_tol=0.001)",
+      "assert math.isclose(surfacearea_sphere(15), 2827.4333882308138, rel_tol=0.001)",
+      "assert math.isclose(surfacearea_sphere(20), 5026.548245743669, rel_tol=0.001)"
+    ]
+  },
+  {
+    "task_id": 91,
+    "prompt": "Write a function to check if a string is present as a substring in a given list of string values.",
+    "code": "def find_substring(str1, sub_str):\n   if any(sub_str in s for s in str1):\n       return True\n   return False",
+    "test_imports": [],
+    "test_list": [
+      "assert find_substring([\"red\", \"black\", \"white\", \"green\", \"orange\"],\"ack\")==True",
+      "assert find_substring([\"red\", \"black\", \"white\", \"green\", \"orange\"],\"abc\")==False",
+      "assert find_substring([\"red\", \"black\", \"white\", \"green\", \"orange\"],\"ange\")==True"
+    ]
+  },
+  {
+    "task_id": 301,
+    "prompt": "Write a function to find the depth of a dictionary.",
+    "code": "def dict_depth(d):\n    if isinstance(d, dict):\n        return 1 + (max(map(dict_depth, d.values())) if d else 0)\n    return 0",
+    "test_imports": [],
+    "test_list": [
+      "assert dict_depth({'a':1, 'b': {'c': {'d': {}}}})==4",
+      "assert dict_depth({'a':1, 'b': {'c':'python'}})==2",
+      "assert dict_depth({1: 'Sun', 2: {3: {4:'Mon'}}})==3"
+    ]
+  },
+  {
+    "task_id": 632,
+    "prompt": "Write a python function to move all zeroes to the end of the given list.",
+    "code": "def move_zero(num_list):\n    a = [0 for i in range(num_list.count(0))]\n    x = [i for i in num_list if i != 0]\n    return x + a",
+    "test_imports": [],
+    "test_list": [
+      "assert move_zero([1,0,2,0,3,4]) == [1,2,3,4,0,0]",
+      "assert move_zero([2,3,2,0,0,4,0,5,0]) == [2,3,2,4,5,0,0,0,0]",
+      "assert move_zero([0,1,0,1,1]) == [1,1,1,0,0]"
+    ]
+  },
+  {
+    "task_id": 438,
+    "prompt": "Write a function to count bidirectional tuple pairs.",
+    "code": "def count_bidirectional(test_list):\n  res = 0\n  for idx in range(0, len(test_list)):\n    for iidx in range(idx + 1, len(test_list)):\n      if test_list[iidx][0] == test_list[idx][1] and test_list[idx][1] == test_list[iidx][0]:\n        res += 1\n  return res",
+    "test_imports": [],
+    "test_list": [
+      "assert count_bidirectional([(5, 6), (1, 2), (6, 5), (9, 1), (6, 5), (2, 1)] ) == 3",
+      "assert count_bidirectional([(5, 6), (1, 3), (6, 5), (9, 1), (6, 5), (2, 1)] ) == 2",
+      "assert count_bidirectional([(5, 6), (1, 2), (6, 5), (9, 2), (6, 5), (2, 1)] ) == 4"
+    ]
+  },
+  {
+    "task_id": 306,
+    "prompt": "Write a function to find the maximum sum of increasing subsequence from prefix until ith index and also including a given kth element which is after i, i.e., k > i .",
+    "code": "def max_sum_increasing_subseq(a, n, index, k):\n\tdp = [[0 for i in range(n)] \n\t\t\tfor i in range(n)]\n\tfor i in range(n):\n\t\tif a[i] > a[0]:\n\t\t\tdp[0][i] = a[i] + a[0]\n\t\telse:\n\t\t\tdp[0][i] = a[i]\n\tfor i in range(1, n):\n\t\tfor j in range(n):\n\t\t\tif a[j] > a[i] and j > i:\n\t\t\t\tif dp[i - 1][i] + a[j] > dp[i - 1][j]:\n\t\t\t\t\tdp[i][j] = dp[i - 1][i] + a[j]\n\t\t\t\telse:\n\t\t\t\t\tdp[i][j] = dp[i - 1][j]\n\t\t\telse:\n\t\t\t\tdp[i][j] = dp[i - 1][j]\n\treturn dp[index][k]",
+    "test_imports": [],
+    "test_list": [
+      "assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11",
+      "assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 2, 5) == 7",
+      "assert max_sum_increasing_subseq([11, 15, 19, 21, 26, 28, 31], 7, 2, 4) == 71"
+    ]
+  },
+  {
+    "task_id": 633,
+    "prompt": "Write a python function to find the sum of xor of all pairs of numbers in the given list.",
+    "code": "def pair_xor_Sum(arr,n) : \n    ans = 0 \n    for i in range(0,n) :    \n        for j in range(i + 1,n) :   \n            ans = ans + (arr[i] ^ arr[j])          \n    return ans ",
+    "test_imports": [],
+    "test_list": [
+      "assert pair_xor_Sum([5,9,7,6],4) == 47",
+      "assert pair_xor_Sum([7,3,5],3) == 12",
+      "assert pair_xor_Sum([7,3],2) == 4"
+    ]
+  },
+  {
+    "task_id": 300,
+    "prompt": "Write a function to find the count of all binary sequences of length 2n such that sum of first n bits is same as sum of last n bits.",
+    "code": "def count_binary_seq(n): \n\tnCr = 1\n\tres = 1\n\tfor r in range(1, n + 1): \n\t\tnCr = (nCr * (n + 1 - r)) / r \n\t\tres += nCr * nCr \n\treturn res ",
+    "test_imports": [
+      "import math"
+    ],
+    "test_list": [
+      "assert math.isclose(count_binary_seq(1), 2.0, rel_tol=0.001)",
+      "assert math.isclose(count_binary_seq(2), 6.0, rel_tol=0.001)",
+      "assert math.isclose(count_binary_seq(3), 20.0, rel_tol=0.001)"
+    ]
+  },
+  {
+    "task_id": 79,
+    "prompt": "Write a python function to check whether the length of the word is odd or not.",
+    "code": "def word_len(s): \n    s = s.split(' ')   \n    for word in s:    \n        if len(word)%2!=0: \n            return True  \n        else:\n          return False",
+    "test_imports": [],
+    "test_list": [
+      "assert word_len(\"Hadoop\") == False",
+      "assert word_len(\"great\") == True",
+      "assert word_len(\"structure\") == True"
+    ]
+  },
+  {
+    "task_id": 454,
+    "prompt": "Write a function that matches a word containing 'z'.",
+    "code": "import re\ndef text_match_wordz(text):\n        patterns = '\\w*z.\\w*'\n        if re.search(patterns,  text):\n                return True\n        else:\n                return False",
+    "test_imports": [],
+    "test_list": [
+      "assert text_match_wordz(\"pythonz.\")==True",
+      "assert text_match_wordz(\"xyz.\")==True",
+      "assert text_match_wordz(\"  lang  .\")==False"
+    ]
+  },
+  {
+    "task_id": 392,
+    "prompt": "Write a function to find the maximum sum possible by using the given equation f(n) = max( (f(n/2) + f(n/3) + f(n/4) + f(n/5)), n).",
+    "code": "def get_max_sum (n):\n\tres = list()\n\tres.append(0)\n\tres.append(1)\n\ti = 2\n\twhile i<n + 1:\n\t\tres.append(max(i, (res[int(i / 2)] \n\t\t\t\t\t\t+ res[int(i / 3)] +\n\t\t\t\t\t\t\tres[int(i / 4)]\n\t\t\t\t\t\t+ res[int(i / 5)])))\n\t\ti = i + 1\n\treturn res[n]",
+    "test_imports": [],
+    "test_list": [
+      "assert get_max_sum(60) == 106",
+      "assert get_max_sum(10) == 12",
+      "assert get_max_sum(2) == 2"
+    ]
+  },
+  {
+    "task_id": 788,
+    "prompt": "Write a function to create a new tuple from the given string and list.",
+    "code": "def new_tuple(test_list, test_str):\n  return tuple(test_list + [test_str])",
+    "test_imports": [],
+    "test_list": [
+      "assert new_tuple([\"WEB\", \"is\"], \"best\") == ('WEB', 'is', 'best')",
+      "assert new_tuple([\"We\", \"are\"], \"Developers\") == ('We', 'are', 'Developers')",
+      "assert new_tuple([\"Part\", \"is\"], \"Wrong\") == ('Part', 'is', 'Wrong')"
+    ]
+  },
+  {
+    "task_id": 610,
+    "prompt": "Write a python function which takes a list and returns a list with the same elements, but the k'th element removed.",
+    "code": "def remove_kth_element(list1, L):\n    return  list1[:L-1] + list1[L:]",
+    "test_imports": [],
+    "test_list": [
+      "assert remove_kth_element([1,1,2,3,4,4,5,1],3)==[1, 1, 3, 4, 4, 5, 1]",
+      "assert remove_kth_element([0, 0, 1, 2, 3, 4, 4, 5, 6, 6, 6, 7, 8, 9, 4, 4],4)==[0, 0, 1, 3, 4, 4, 5, 6, 6, 6, 7, 8, 9, 4, 4]",
+      "assert remove_kth_element([10, 10, 15, 19, 18, 18, 17, 26, 26, 17, 18, 10],5)==[10,10,15,19, 18, 17, 26, 26, 17, 18, 10]"
+    ]
+  },
+  {
+    "task_id": 127,
+    "prompt": "Write a function to multiply two integers.",
+    "code": "def multiply_int(x, y):\n    if y < 0:\n        return -multiply_int(x, -y)\n    elif y == 0:\n        return 0\n    elif y == 1:\n        return x\n    else:\n        return x + multiply_int(x, y - 1)",
+    "test_imports": [],
+    "test_list": [
+      "assert multiply_int(10,20)==200",
+      "assert multiply_int(5,10)==50",
+      "assert multiply_int(4,8)==32"
+    ]
+  },
+  {
+    "task_id": 583,
+    "prompt": "Write a function which returns nth catalan number.",
+    "code": "def catalan_number(num):\n    if num <=1:\n         return 1   \n    res_num = 0\n    for i in range(num):\n        res_num += catalan_number(i) * catalan_number(num-i-1)\n    return res_num",
+    "test_imports": [],
+    "test_list": [
+      "assert catalan_number(10)==16796",
+      "assert catalan_number(9)==4862",
+      "assert catalan_number(7)==429"
+    ]
+  },
+  {
+    "task_id": 84,
+    "prompt": "Write a function to find the nth number in the newman conway sequence.",
+    "code": "def sequence(n): \n\tif n == 1 or n == 2: \n\t\treturn 1\n\telse: \n\t\treturn sequence(sequence(n-1)) + sequence(n-sequence(n-1))",
+    "test_imports": [],
+    "test_list": [
+      "assert sequence(10) == 6",
+      "assert sequence(2) == 1",
+      "assert sequence(3) == 2"
+    ]
+  }
+]
