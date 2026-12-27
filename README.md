@@ -39,7 +39,7 @@ python demo.py
 
 ```mermaid
 flowchart TD
-    A([50-100 funciones]) --> B[La IA escribe la regla]
+    A([50 funciones]) --> B[La IA escribe la regla]
     A --> C[Generador de sabotajes]
     B --> D{¿Acepta el código correcto?}
     D -->|No| X[Regla inválida]
@@ -55,7 +55,7 @@ flowchart TD
     class X,G mal
 ```
 
-Comparamos dos formas de pedir la regla: **directa** y **guiada** (precondiciones, postcondiciones e invariantes).
+Comparamos tres formas de pedir la regla: **directa**, **guiada** (precondiciones, postcondiciones e invariantes) y **propiedades** (sin recalcular la respuesta).
 
 ## 03 · Resultados preliminares
 
@@ -71,7 +71,7 @@ Comparamos dos formas de pedir la regla: **directa** y **guiada** (precondicione
 
 **Un espejismo real (tarea 89):** la regla solo exige `resultado < N`, sin pedir que sea el número más cercano.
 
-**Límites:** un solo modelo, pocas entradas por función, posible contaminación de MBPP y reglas que recalculan la solución pese a la instrucción.
+**Límites:** las reglas se evalúan con pruebas por ejemplos, no con demostraciones formales; un solo modelo, pocas entradas por función, posible contaminación de MBPP y reglas que recalculan la solución pese a la instrucción.
 
 ## 04 · Hoja de ruta
 
@@ -79,7 +79,9 @@ Comparamos dos formas de pedir la regla: **directa** y **guiada** (precondicione
 - [x] Selección del dataset
 - [x] Generador de sabotajes
 - [x] Experimentos con un modelo
-- [ ] Resultados y gráficos
+- [x] Resultados preliminares y gráficos
+- [ ] Verificación simbólica con CrossHair
+- [ ] Comparar con otro modelo
 
 <sub>La demo es un ejemplo ilustrativo. Los resultados son preliminares.</sub>
 
