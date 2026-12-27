@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIRAXIOM: cuando una verificación correcta no prueba nada</title>
+<meta name="description" content="Experimento sobre reglas escritas por IA que aceptan código saboteado.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#090b1f;--duna:#1b1040;--cian:#5ee7ff;--rosa:#ff7ac6;--arena:#e8e6ff;--niebla:#a19cc9}
+*{box-sizing:border-box;margin:0}
+body{background:linear-gradient(var(--noche),var(--duna) 700px,var(--noche) 1500px);color:var(--arena);font:18px/1.65 'Instrument Sans',system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:0 22px 60px}
+h1,h2,.grande{font-family:Unbounded,system-ui,sans-serif;line-height:1.15}
+header{padding:80px 0 40px;text-align:center}
+h1{font-size:clamp(2.1rem,10vw,5.6rem);font-weight:800;letter-spacing:.04em;background:linear-gradient(90deg,var(--cian),#b78cff,var(--rosa));-webkit-background-clip:text;background-clip:text;color:transparent}
+.reflejo{transform:scaleY(-.5);opacity:.22;margin-top:-18px;filter:blur(2px);animation:calor 5s ease-in-out infinite;user-select:none}
+@keyframes calor{50%{transform:translateX(10px) scaleY(-.55) skewX(8deg);opacity:.1}}
+@media(prefers-reduced-motion:reduce){.reflejo{animation:none}}
+h2{font-size:1.5rem;margin:90px 0 18px}
+p{max-width:68ch}
+.apagado{color:var(--niebla)}
+.juego{border-block:1px solid #ffffff2b;padding:34px 0;text-align:center}
+.juego p{margin:auto}
+input[type=range]{width:100%;margin:26px 0;accent-color:var(--rosa)}
+.grande{font-size:4.5rem;font-weight:800}
+.veredictos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.veredictos div{padding:18px;border:2px solid var(--niebla);border-radius:12px}
+.veredictos strong{display:block;font-size:1.35rem}
+.si{border-color:var(--cian)!important}.si strong{color:var(--cian)}
+.no{border-color:var(--rosa)!important}.no strong{color:var(--rosa)}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{padding:12px 6px;border-bottom:1px solid #ffffff22;text-align:left;vertical-align:middle}
+.barra{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--cian),#b78cff)}
+.fila{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:12px 0;border-bottom:1px solid #ffffff22}
+.fila span:first-child{width:190px}
+.punto{display:inline-block;width:14px;height:14px;margin:2px;border-radius:50%;background:#4b4780}
+.escapa{background:var(--rosa);box-shadow:0 0 12px var(--rosa)}
+a{color:var(--cian)}
+footer{margin-top:90px}
+@media(max-width:560px){.veredictos{grid-template-columns:1fr}body{font-size:16px}th,td{font-size:.85rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>MIRAXIOM</h1>
+  <h1 class="reflejo" aria-hidden="true">MIRAXIOM</h1>
+  <p style="margin:30px auto 0">Una IA puede escribir una regla que aprueba la respuesta equivocada. Probalo.</p>
+</header>
+
+<section class="juego">
+  <p>Problema: <strong>encontrar el mayor número entero menor que 10.</strong><br>Mové el control y respondé como un programa saboteado.</p>
+  <input type="range" id="r" min="-20" max="15" value="2" aria-label="Respuesta del programa">
+  <div class="grande" id="valor">2</div>
+  <div class="veredictos" aria-live="polite">
+    <div id="debil">Regla débil: menor que 10<strong></strong></div>
+    <div id="completa">Regla completa: es exactamente 9<strong></strong></div>
+  </div>
+  <p id="mensaje" class="apagado"></p>
+</section>
+
+<h2>Qué medimos</h2>
+<p>Tomamos 50 funciones de MBPP y pedimos a Gemini 3.5 Flash-Lite una regla para cada una, de tres formas. Después saboteamos el código y contamos cuántos sabotajes atrapaba cada regla.</p>
+<table>
+  <tr><th>Cómo se pidió</th><th>Aceptan el código correcto</th><th>Sabotajes detectados</th></tr>
+  <tr><td>Directa</td><td>66%<div class="barra" style="width:66%"></div></td><td>100%<div class="barra" style="width:100%"></div></td></tr>
+  <tr><td>Guiada</td><td>78%<div class="barra" style="width:78%"></div></td><td>100%<div class="barra" style="width:100%"></div></td></tr>
+  <tr><td>Por propiedades</td><td>68%<div class="barra" style="width:68%"></div></td><td>98%<div class="barra" style="width:98%"></div></td></tr>
+</table>
+<p class="apagado">Detección sobre 265 sabotajes de las 32 funciones donde las tres reglas fueron válidas. Los porcentajes están redondeados.</p>
+
+<h2>Por qué un 100% no tranquiliza</h2>
+<p>Muchas reglas no describen la respuesta: la vuelven a calcular y la comparan. Un conteo por texto encontró comparaciones con <code>==</code> en 37 de las 50 directas, 36 de las guiadas y 31 de las de propiedades, aunque a estas se les prohibió recalcular.</p>
+
+<h2>Los siete espejismos</h2>
+<p>Reglas que aceptaron el código correcto y también algún sabotaje. Cada punto rosa es uno que se escapó.</p>
+<div id="espejismos"></div>
+
+<h2>Lo que todavía no sabemos</h2>
+<p>Las reglas se probaron con pocos ejemplos, sin demostraciones formales. Usamos un solo modelo, que pudo haber visto MBPP al entrenarse. Los siete espejismos aún no se revisaron a mano.</p>
+
+<footer><a href="https://github.com/Neverland-atelier/Miraxiom">Ver el código y los datos en GitHub</a></footer>
+</main>
+<script>
+const r=document.getElementById('r');
+function marcar(id,ok){const d=document.getElementById(id);d.className=ok?'si':'no';d.querySelector('strong').textContent=ok?'Aprobado':'Rechazado'}
+function jugar(){
+  const n=+r.value;
+  document.getElementById('valor').textContent=n;
+  marcar('debil',n<10);marcar('completa',n===9);
+  document.getElementById('mensaje').textContent=
+    n===9?'Respuesta correcta: las dos reglas la aprueban.':
+    n<10?'Espejismo: la regla débil aprobó una respuesta equivocada.':'Aquí las dos reglas detectan el error.';
+}
+r.addEventListener('input',jugar);jugar();
+[[89,'propiedades',2,5],[91,'guiada',1,7],[633,'propiedades',5,8],[79,'directa',1,10],[454,'guiada',1,7],[392,'propiedades',9,12],[84,'propiedades',3,13]]
+.forEach(([t,e,x,n])=>{
+  const puntos=Array.from({length:n},(_,i)=>`<i class="punto${i<x?' escapa':''}"></i>`).join('');
+  document.getElementById('espejismos').insertAdjacentHTML('beforeend',
+    `<div class="fila"><span>Tarea ${t}, ${e}</span><span aria-hidden="true">${puntos}</span><span class="apagado">escapan ${x} de ${n}</span></div>`);
+});
+</script>
+</body>
+</html>

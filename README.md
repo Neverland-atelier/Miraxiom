@@ -86,3 +86,5 @@ Comparamos tres formas de pedir la regla: **directa**, **guiada** (precondicione
 <sub>La demo es un ejemplo ilustrativo. Los resultados son preliminares.</sub>
 
 **Datos:** subconjunto de [MBPP](https://github.com/google-research/google-research/tree/master/mbpp) (Google Research, CC BY 4.0).
+
+**Página interactiva:** https://neverland-atelier.github.io/Miraxiom/
