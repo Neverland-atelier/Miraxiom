@@ -3,7 +3,7 @@
 <title>MIRAXIOM: cuando una verificación correcta no prueba nada</title>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--noche:#090b1f;--duna:#1b1040;--cian:#5ee7ff;--rosa:#ff7ac6;--arena:#e8e6ff;--niebla:#a19cc9}
+:root{--noche:#090b1f;--duna:#1b1040;--cian:#5ee7ff;--rosa:#ff7ac6;--arena:#e8e6ff;--niebla:#a19cc9;color-scheme:dark}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
 body{background:var(--noche);color:var(--arena);font:18px/1.65 'Instrument Sans',system-ui,sans-serif}
 main{max-width:820px;margin:auto;padding:0 22px 70px}
@@ -23,6 +23,8 @@ label{display:block;padding:6px 0;cursor:pointer}input{accent-color:var(--rosa);
 .aviso{margin-top:16px;padding:14px 18px;border:2px solid var(--rosa);border-radius:10px}.aviso.bien{border-color:var(--cian)}
 table{width:100%;border-collapse:collapse;margin-top:14px}th,td{padding:10px 6px;border-bottom:1px solid #ffffff22;text-align:left}
 .punto{display:inline-block;width:12px;height:12px;margin:1px;border-radius:50%;background:#4b4780}.punto.escapa{background:var(--rosa)}
+textarea{width:100%;min-height:110px;background:#05060f;color:var(--cian);border:1px solid var(--cian);border-radius:8px;padding:14px;font:15px/1.6 monospace}
+code{color:var(--cian)}
 </style></head><body>
 <nav><a href="#idea">La idea</a><a href="#jugar">Jugar</a><a href="#datos">Resultados</a><a href="#espejos">Espejismos</a><a href="#explorar">Explorar</a></nav>
 <main>
@@ -43,10 +45,13 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{padding:10px 6px
 <h3>¿Por qué pasa?</h3>
 <p>Escribimos lo primero que se nos ocurre y olvidamos lo obvio. Si solo probamos la respuesta correcta, las dos reglas se ven iguales. La diferencia aparece al probar respuestas malas.</p>
 
-<h2 id="jugar">Jugar: completá la regla</h2>
-<p>Elegí un reto y marcá condiciones de a una. Ganás cuando la respuesta correcta pasa y todas las impostoras quedan afuera.</p>
+<h2 id="jugar">Jugar: escribí tu propia regla</h2>
+<p>Editá el código. Se ejecuta mientras escribís (es JavaScript, el lenguaje del navegador). Tu regla devuelve <code>true</code> para aprobar y <code>false</code> para rechazar.</p>
 <div class="botones" id="retos"></div>
-<p id="enunciado"></p><div id="condiciones"></div><div id="respuestas"></div><div id="aviso" aria-live="polite"></div>
+<p id="enunciado"></p>
+<pre id="firma"></pre><textarea id="editor" spellcheck="false" aria-label="Tu regla"></textarea><pre>}</pre>
+<div class="botones" id="ayudas"></div><p id="ayuda" class="apagado"></p>
+<div id="aviso" aria-live="polite"></div><div id="respuestas"></div>
 
 <h2 id="datos">Qué medimos</h2>
 <p>Tomamos 50 funciones de MBPP y pedimos a Gemini 3.5 Flash-Lite una regla para cada una, de tres formas. Después rompimos el código a propósito (sabotajes) y contamos cuántos atrapaba cada regla.</p>
@@ -65,7 +70,10 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{padding:10px 6px
 <div id="lista"></div>
 
 <h2 id="explorar">Explorar las 150 reglas</h2>
-<p>Elegí un problema (en inglés, como en MBPP) y después qué querés ver.</p>
+<p><strong>Directa:</strong> «escribí la regla». Es lo mínimo que se le puede pedir.<br>
+<strong>Guiada:</strong> primero debe pensar los casos límite, como listas vacías o negativos.<br>
+<strong>Propiedades:</strong> tiene prohibido resolver el problema otra vez; solo puede describir cómo es una respuesta correcta.</p>
+<p>Elegí un problema (en inglés, como en MBPP) y qué querés ver.</p>
 <select id="tarea" aria-label="Problema"><option>Cargando…</option></select>
 <div class="botones" id="pestanas"></div><p id="estado"></p><pre id="codigo"></pre>
 
@@ -75,42 +83,57 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{padding:10px 6px
 </main>
 <script>
 const $=i=>document.getElementById(i);
-const veces=(a,x)=>a.filter(v=>v===x).length, L=[3,1,3,2];
 const RETOS=[
-{nombre:'1. Número',enunciado:'Encontrá el mayor entero menor que 10.',buena:9,malas:[2,-500,9.5,15],reglas:[
-['Es menor que 10',r=>r<10],['Es un número entero',r=>Number.isInteger(r)],['El siguiente ya no es menor que 10',r=>r+1>=10],['Es positivo',r=>r>0]]},
-{nombre:'2. Ordenar',enunciado:'Ordená la lista [3, 1, 3, 2].',buena:[1,2,3,3],malas:[[],[1,2,3],[1,1,1,1],[3,1,3,2],[1,2,2,3]],reglas:[
-['Está ordenada',r=>r.every((v,i)=>!i||r[i-1]<=v)],['Tiene el mismo largo',r=>r.length===L.length],['Solo usa números de la lista',r=>r.every(v=>L.includes(v))],['Cada número aparece las mismas veces',r=>r.length===L.length&&L.every(v=>veces(L,v)===veces(r,v))]]},
-{nombre:'3. Máximo',enunciado:'Encontrá el mayor número de [4, 9, 2].',buena:9,malas:[100,4,0],reglas:[
-['Ningún número de la lista lo supera',r=>r>=9],['Está en la lista',r=>[4,9,2].includes(r)],['Es positivo',r=>r>0]]}];
+{nombre:'1. Número',texto:'Un programa debe dar el mayor entero menor que n.',args:['n'],casos:[[10],[0]],bueno:'return n - 1',
+malos:['return 2','return -500','return n - 0.5','return n + 5'],inicio:'return resultado < n;',
+pista:'Aprobás números menores que n. ¿Cómo sabés que no hay otro más cercano? Mirá resultado + 1.',
+solucion:'return Number.isInteger(resultado) && resultado < n && resultado + 1 >= n;'},
+{nombre:'2. Ordenar',texto:'Un programa debe ordenar una lista de números.',args:['lista'],casos:[[[3,1,3,2]],[[5,4]]],bueno:'return lista.sort((a, b) => a - b)',
+malos:['return []','return [...new Set(lista)].sort()','return lista.map(() => Math.min(...lista))','return lista','return [1, 2, 2, 3]'],
+inicio:'return resultado.every((v, i) => i === 0 || resultado[i-1] <= v);',
+pista:'Una lista vacía está ordenada. Exigí el mismo length y que cada número aparezca las mismas veces (usá filter).',
+solucion:'const veces = (a, x) => a.filter(v => v === x).length;\nreturn resultado.length === lista.length\n  && resultado.every((v, i) => i === 0 || resultado[i-1] <= v)\n  && lista.every(x => veces(lista, x) === veces(resultado, x));'},
+{nombre:'3. Caso real: la tienda',texto:'Tu tienda descuenta un cupón. Probaste 100 con cupón 20, dio 80 y publicaste. Después un cliente compró algo de 10 con ese cupón: el total salió -10. ¿Qué regla lo habría frenado? El total correcto nunca baja de 0.',
+args:['precio','cupon'],casos:[[100,20],[10,20]],bueno:'return Math.max(precio - cupon, 0)',
+malos:['return precio - cupon','return precio','return 0','return 80'],inicio:'return resultado <= precio;',
+pista:'Separá dos casos: si el precio alcanza para el cupón, y si no alcanza.',
+solucion:'if (precio >= cupon) return resultado + cupon === precio;\nreturn resultado === 0;'}];
 let reto=0;
-const ver=v=>Array.isArray(v)?'['+v.join(', ')+']':String(v);
-function evaluar(k,marcadas){
-  const q=RETOS[k],pasa=r=>marcadas.every(i=>q.reglas[i][1](r));
-  const coladas=q.malas.filter(pasa);
-  const pista=coladas.length?q.reglas.find((x,i)=>!marcadas.includes(i)&&!x[1](coladas[0])):null;
-  return {buena:pasa(q.buena),coladas,pista};
+const crear=(q,cuerpo)=>new Function(...q.args,cuerpo);
+const copia=v=>JSON.parse(JSON.stringify(v));
+function evaluar(k,texto){
+  const q=RETOS[k],regla=new Function(...q.args,'resultado',texto);
+  return [q.bueno,...q.malos].map(programa=>{
+    const corridas=q.casos.map(c=>{const dio=crear(q,programa)(...copia(c));return {c,dio,ok:regla(...copia(c),copia(dio))===true,mal:JSON.stringify(dio)!==JSON.stringify(crear(q,q.bueno)(...copia(c)))}});
+    const ver=corridas.find(x=>!x.ok)||corridas.find(x=>x.mal)||corridas[0];
+    return {programa,aprobado:corridas.every(x=>x.ok),...ver};
+  });
 }
 function jugar(){
-  const marcadas=[...document.querySelectorAll('#condiciones input:checked')].map(c=>+c.value);
-  const q=RETOS[reto],res=evaluar(reto,marcadas);
-  $('respuestas').innerHTML='<h3>Lo que decide tu juez</h3>'+[q.buena,...q.malas].map((r,i)=>{
-    const pasa=i?res.coladas.includes(r):res.buena;
-    return `<div class="fila"><span>${ver(r)} <span class="apagado">${i?'impostora':'correcta'}</span></span><span class="${pasa===!i?'cian':'rosa'}">${pasa?'Aprobada':'Rechazada'}</span></div>`}).join('');
-  $('aviso').innerHTML=res.coladas.length
-    ?`<div class="aviso"><strong>Regla incompleta.</strong> Todavía se cuela ${ver(res.coladas[0])}.<br>Pista: probá con «${res.pista[0]}».</div>`
-    :'<div class="aviso bien"><strong>Regla completa</strong> para este reto: solo pasa la correcta. Probá desmarcar una para ver si hacía falta.</div>';
+  const q=RETOS[reto],aviso=$('aviso');let filas;
+  try{filas=evaluar(reto,$('editor').value)}catch(e){$('respuestas').textContent='';aviso.innerHTML='<div class="aviso"></div>';aviso.firstChild.textContent='El código todavía no corre: '+e.message;return}
+  const [bueno,...malos]=filas,colados=malos.filter(f=>f.aprobado);
+  const [ok,msg]=!bueno.aprobado?[false,'Demasiado estricta: rechaza el programa correcto.']
+    :colados.length?[false,`Regla débil: aprueba ${colados.length} programa(s) roto(s). El primero es «${colados[0].programa}».`]
+    :[true,'Completa para estas pruebas: solo pasa el programa correcto.'];
+  aviso.innerHTML=`<div class="aviso${ok?' bien':''}"></div>`;aviso.firstChild.textContent=msg;
+  $('respuestas').textContent='';
+  filas.forEach((f,i)=>{const d=document.createElement('div');d.className='fila';
+    const a=document.createElement('span'),b=document.createElement('span');
+    a.textContent=`${i?'Roto':'Correcto'}: ${f.programa}  |  ${q.args.map((n,j)=>n+' = '+JSON.stringify(f.c[j])).join(', ')}  →  ${JSON.stringify(f.dio)}`;
+    b.textContent=f.aprobado?'Aprobado':'Rechazado';b.className=f.aprobado===!i?'cian':'rosa';d.append(a,b);$('respuestas').append(d)});
 }
 function elegir(k){
   reto=k;const q=RETOS[k];
   [...$('retos').children].forEach((b,i)=>b.className=i===k?'activo':'');
-  $('enunciado').textContent=q.enunciado;
-  $('condiciones').innerHTML=q.reglas.map((x,i)=>`<label><input type="checkbox" value="${i}">${x[0]}</label>`).join('');
-  jugar();
+  $('enunciado').textContent=q.texto;$('firma').textContent=`function cumple(${[...q.args,'resultado'].join(', ')}) {`;
+  $('editor').value=q.inicio;$('ayuda').textContent='';jugar();
 }
 function boton(caja,texto,accion){const b=document.createElement('button');b.textContent=texto;b.onclick=()=>accion(b);$(caja).append(b);return b}
 RETOS.forEach((q,i)=>boton('retos',q.nombre,()=>elegir(i)));
-$('condiciones').onchange=jugar;elegir(0);
+boton('ayudas','Dame una pista',()=>{$('ayuda').textContent=RETOS[reto].pista});
+boton('ayudas','Ver una solución',()=>{$('editor').value=RETOS[reto].solucion;jugar()});
+$('editor').oninput=jugar;elegir(0);
 
 let datos=null;
 const NOMBRES={directo:'Directa',guiado:'Guiada',propiedades:'Propiedades'};
