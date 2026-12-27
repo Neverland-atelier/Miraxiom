@@ -61,7 +61,7 @@ Comparamos dos formas de pedir la regla: **directa** y **guiada** (precondicione
 
 - [x] Demo del problema
 - [ ] Selección del dataset
-- [ ] Generador de sabotajes
+- [x] Generador de sabotajes
 - [ ] Experimentos con modelos
 - [ ] Resultados y gráficos
 
