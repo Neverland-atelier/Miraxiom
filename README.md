@@ -57,14 +57,30 @@ flowchart TD
 
 Comparamos dos formas de pedir la regla: **directa** y **guiada** (precondiciones, postcondiciones e invariantes).
 
-## 03 · Hoja de ruta
+## 03 · Resultados preliminares
+
+![Resultados](results/grafico.png)
+
+| Estrategia | Reglas válidas (de 50) | Sabotajes detectados* | Comparan con `==` |
+|---|:---:|:---:|:---:|
+| Directa | 66% | 100% | 37 |
+| Guiada | 78% | 100% | 36 |
+| Propiedades | 68% | 98% | 31 |
+
+<sub>*Sobre 265 mutantes de las 32 funciones donde las tres reglas son válidas.</sub>
+
+**Un espejismo real (tarea 89):** la regla solo exige `resultado < N`, sin pedir que sea el número más cercano.
+
+**Límites:** un solo modelo, pocas entradas por función, posible contaminación de MBPP y reglas que recalculan la solución pese a la instrucción.
+
+## 04 · Hoja de ruta
 
 - [x] Demo del problema
 - [x] Selección del dataset
 - [x] Generador de sabotajes
-- [ ] Experimentos con modelos
+- [x] Experimentos con un modelo
 - [ ] Resultados y gráficos
 
-<sub>La demo es un ejemplo ilustrativo. Todavía no hay resultados experimentales.</sub>
+<sub>La demo es un ejemplo ilustrativo. Los resultados son preliminares.</sub>
 
 **Datos:** subconjunto de [MBPP](https://github.com/google-research/google-research/tree/master/mbpp) (Google Research, CC BY 4.0).
